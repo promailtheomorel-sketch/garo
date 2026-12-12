@@ -1,7 +1,7 @@
 {
-  "name": "Garo — trouve ton parking",
-  "short_name": "Garo",
-  "description": "Le meilleur parking autour de ta destination : prix, places, distance, et direction Google Maps.",
+  "name": "Placio — le bon parking, au bon prix",
+  "short_name": "Placio",
+  "description": "Le meilleur parking autour de ta destination, partout en Europe : prix, places, distance, et direction Google Maps.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
