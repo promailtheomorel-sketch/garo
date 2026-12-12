@@ -261,6 +261,7 @@ const P={
 };
 const I=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 
+const VERSION='2.1';
 const DURS=[[1,'1 h'],[2,'2 h'],[3,'3 h'],[4,'4 h'],[10,'Journée']];
 const RADS=[[500,'500 m'],[1000,'1 km'],[2000,'2 km']];
 const FILTERS=[['free','Gratuit','gift'],['cov','Couvert','cover'],['pmr','PMR','access'],['ev','Recharge','bolt'],['priv','Accès privé','lock']];
@@ -414,7 +415,7 @@ async function geocode(text){
 q.addEventListener('input',()=>{
  const v=q.value.trim();clr.hidden=!v;clearTimeout(sTimer);
  if(v.length<3){showSugg(v?[]:rec().map(r=>({...r,recent:true})));return}
- sTimer=setTimeout(()=>{showSugg(null,'Recherche…');geocode(v).then(r=>{if(q.value.trim()===v)r.length?showSugg(r):showSugg(null,'Aucun lieu trouvé')}).catch(e=>{if(e.name!=='AbortError')showSugg(null,'Recherche impossible, vérifie ta connexion')})},300);
+ sTimer=setTimeout(()=>{showSugg(null,'Recherche…');geocode(v).then(r=>{if(q.value.trim()===v){const seen=new Set();r=r.filter(x=>{const k=x.name+'|'+x.sub;if(seen.has(k))return false;seen.add(k);return true});r.length?showSugg(r):showSugg(null,'Aucun lieu trouvé')}}).catch(e=>{if(e.name!=='AbortError')showSugg(null,'Recherche impossible, vérifie ta connexion')})},300);
 });
 q.addEventListener('focus',()=>{if(!q.value.trim())showSugg(rec().map(r=>({...r,recent:true})))});
 q.addEventListener('keydown',e=>{
@@ -648,7 +649,7 @@ function vHome(){
  <p class="lead">Tape ta destination : Garo compare tous les parkings autour et t'envoie au meilleur dans Google Maps.</p>
  <div class="how"><div>${I('radar')}<b>On scanne</b><small>publics, privés, gratuits, de rue</small></div><div>${I('euro')}<b>On compare</b><small>prix, places, distance à pied</small></div><div>${I('nav')}<b>On t'y emmène</b><small>un tap, Google Maps s'ouvre</small></div></div>
  ${r.length?`<h4>Récents</h4><ul class="rec">${r.map((d,i)=>`<li><button data-a="recent" data-i="${i}"><span class="ic">${I('clock')}</span><span><b>${esc(d.name)}</b><small>${esc(d.sub)}</small></span></button></li>`).join('')}</ul>`:''}
- <p class="tip">Astuce : appui long sur la carte pour chercher autour d'un point précis.</p>`;
+ <p class="tip">Astuce : appui long sur la carte pour chercher autour d'un point précis. · Garo v${VERSION}</p>`;
 }
 function vLoading(){
  return `<div class="load"><div class="radar"></div><div><h2>On cherche autour de ${esc(S.dest.name)}</h2><p class="mut" id="lmsg">Parkings publics, privés, gratuits et payants dans ${fmtD(S.radius)}</p></div></div>
@@ -741,7 +742,11 @@ body.addEventListener('click',async e=>{
 
 /* ---------- démarrage ---------- */
 applyTheme();render();snap('peek');locate(false);
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ const had=!!navigator.serviceWorker.controller;let done=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&r.update())}).catch(()=>{});
+}
 }
 </script>
 </body>
