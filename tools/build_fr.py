@@ -49,6 +49,17 @@ def pick(row, *names):
     return None
 
 
+def height(v):
+    """Hauteur max en mètres : la base la donne souvent en cm (190), parfois en mm."""
+    if not v or v <= 0:
+        return None
+    for div in (1, 100, 1000):
+        m = v / div
+        if 1.5 <= m <= 5:
+            return round(m, 2)
+    return None
+
+
 def main():
     out, seen = [], set()
     for name, url in SOURCES:
@@ -77,7 +88,7 @@ def main():
                 pos("tarif_1h"), pos("tarif_2h"), pos("tarif_3h"),
                 pos("tarif_4h"), pos("tarif_24h"),
                 1 if g in ("1", "true", "oui", "vrai", "yes") else 0,
-                num(pick(row, "hauteur_max")), name,
+                height(num(pick(row, "hauteur_max"))), name,
             ])
             n += 1
         print(f"{name}: {n} parkings", file=sys.stderr)
