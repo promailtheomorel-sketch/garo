@@ -171,6 +171,7 @@ textarea.in{resize:vertical;font-weight:500}
 .bact{display:flex;gap:8px;margin-top:12px;position:relative;z-index:1}
 .go{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;background:var(--sun);color:#1B1F3B;font-weight:800;font-size:17px;height:52px;border-radius:16px}
 .go svg{fill:currentColor;stroke:none}
+.go svg.ol,.cta svg.ol{fill:none;stroke:currentColor}
 .ghost{height:52px;padding:0 18px;border-radius:16px;background:rgba(255,255,255,.16);color:#fff;font-weight:700}
 
 /* contrôles */
@@ -258,6 +259,75 @@ textarea.in{resize:vertical;font-weight:500}
 .toast{position:fixed;z-index:1100;left:50%;top:calc(var(--top) + 84px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(13,19,48,.3);max-width:calc(100% - 32px);text-align:center}
 .toast[hidden]{display:none}
 
+/* écran d'ouverture */
+#splash{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 40%,#4D6BFF 0%,#3A5BFF 45%,#2236B8 100%);animation:spOut .45s ease-in 1.25s forwards}
+#splash .sp{display:flex;flex-direction:column;align-items:center;gap:16px}
+#splash svg{width:112px;height:112px;filter:drop-shadow(0 18px 30px rgba(10,16,60,.35));animation:spDrop .7s cubic-bezier(.2,1.5,.4,1) both}
+#splash .pk{transform-origin:256px 208px;animation:spPop .45s cubic-bezier(.2,1.6,.4,1) .45s both}
+#splash .sh{animation:spSh .7s ease-out both;transform-origin:256px 452px}
+#splash b{color:#fff;font-size:40px;font-weight:800;letter-spacing:-.03em;animation:spTx .5s ease-out .55s both}
+#splash small{color:rgba(255,255,255,.8);font-weight:600;font-size:14px;animation:spTx .5s ease-out .7s both}
+#splash .ring{position:absolute;width:140px;height:140px;border-radius:50%;border:3px solid rgba(255,200,61,.8);animation:spRing .9s ease-out .5s both;pointer-events:none}
+@keyframes spDrop{0%{transform:translateY(-120px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes spSh{0%{transform:scale(.2);opacity:0}100%{transform:none;opacity:.25}}
+@keyframes spTx{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spRing{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.6);opacity:0}}
+@keyframes spOut{to{opacity:0;visibility:hidden;transform:scale(1.04)}}
+
+/* gros boutons d'accueil */
+.hero{display:grid;gap:10px;margin-top:14px}
+.hb{position:relative;overflow:hidden;display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:16px;border-radius:24px;color:#fff;min-height:88px;box-shadow:0 12px 28px rgba(13,19,48,.18);transition:transform .15s}
+.hb:active{transform:scale(.98)}
+.hb::after{content:"";position:absolute;right:-40px;top:-50px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hb .ic{width:52px;height:52px;border-radius:17px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.hb .ic svg{width:28px;height:28px}
+.hb b{display:block;font-size:19px;font-weight:800;line-height:1.15}
+.hb small{display:block;font-size:13.5px;opacity:.88;line-height:1.3;margin-top:2px}
+.hb .arr{margin-left:auto;opacity:.8}
+.hb.live{background:linear-gradient(135deg,#3A5BFF,#2A44D6)}
+.hb.book{background:linear-gradient(135deg,#7B3FF2,#5B2BD0)}
+.lv{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:99px;padding:2px 8px;margin-bottom:4px}
+.lv i,.livebar i{width:8px;height:8px;border-radius:50%;background:#3DFF9A;box-shadow:0 0 0 0 rgba(61,255,154,.7);animation:blink 1.6s infinite}
+@keyframes blink{0%{box-shadow:0 0 0 0 rgba(61,255,154,.7)}70%{box-shadow:0 0 0 8px rgba(61,255,154,0)}100%{box-shadow:0 0 0 0 rgba(61,255,154,0)}}
+.livebar{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--mint) 14%,transparent);color:var(--ink);border-radius:14px;padding:8px 12px;font-size:13px;font-weight:700;margin-bottom:12px}
+.livebar i{background:var(--mint)}
+.livebar span{margin-left:auto;color:var(--mut);font-weight:600}
+.free{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin:3px 4px 0 0;background:var(--mint);color:#fff}
+.free.full{background:var(--coral)}
+.direct{display:flex;gap:8px;align-items:center;margin:-4px 0 14px;padding:8px;border-radius:16px;background:var(--bg2)}
+.direct small{flex:1;font-size:13px;font-weight:700;color:var(--mut);padding-left:4px;line-height:1.25}
+.direct a{height:40px;padding:0 12px;border-radius:12px;background:var(--bg);font-weight:800;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.direct a svg{width:18px;height:18px}
+
+/* badge vérifié */
+.vbadge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 8px 2px 4px;margin:3px 4px 0 0;background:color-mix(in srgb,#1DA1F2 16%,transparent);color:#1784D6}
+.vbadge svg{width:14px;height:14px;border-radius:50%;background:#1DA1F2;color:#fff;stroke-width:3.5;padding:2px}
+.vbig{display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:color-mix(in srgb,#1DA1F2 12%,transparent);margin-top:12px;font-size:14px}
+.vbig svg{width:26px;height:26px;border-radius:50%;background:#1DA1F2;color:#fff;padding:5px;stroke-width:3;flex:none}
+.vbig small{display:block;color:var(--mut);font-size:12.5px}
+.vbig.warn{background:color-mix(in srgb,var(--amber) 14%,transparent)}.vbig.warn svg{background:var(--amber)}
+.file{display:flex;align-items:center;gap:10px;min-height:52px;border:1.5px dashed var(--line);border-radius:14px;padding:8px 12px;font-weight:600;font-size:14px;cursor:pointer}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file.ok{border-style:solid;border-color:var(--mint);color:var(--mint)}
+.verif{background:var(--bg2);border-radius:18px;padding:12px;margin-top:12px}
+.verif h5{margin:0 0 4px;font-size:15px;display:flex;gap:8px;align-items:center}
+.verif p{font-size:13px;color:var(--mut)}
+
+/* réservation */
+.bk{background:var(--bg2);border-radius:20px;padding:12px;display:grid;gap:8px}
+.bk .in{background:var(--bg)}
+.bkres{position:relative}
+.bkres .sugg{position:absolute;left:0;right:0;top:100%;z-index:5;margin-top:4px}
+.bk .g2 label{font-size:12px;font-weight:700;color:var(--mut)}
+.pricebig{font-size:26px;font-weight:800;line-height:1}
+.c-ev{background:#0FA968!important}
+.pin.ev svg{width:14px;height:14px}
+.sock{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sock span{font-size:12.5px;font-weight:700;background:var(--bg2);border-radius:10px;padding:5px 9px}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.setrow .seg{width:auto}
+
 @media(min-width:900px){
  .maplibregl-ctrl-bottom-right{bottom:0!important}
  .top{max-width:420px;left:16px}
@@ -271,6 +341,8 @@ textarea.in{resize:vertical;font-weight:500}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="ring"></div><div class="sp"><svg viewBox="0 0 512 512"><ellipse class="sh" cx="256" cy="452" rx="74" ry="14" fill="#0A1040"/><path d="M256 448s148-121 148-240a148 148 0 0 0-296 0c0 119 148 240 148 240z" fill="#fff"/><g class="pk"><rect x="176" y="128" width="160" height="160" rx="42" fill="#FFC83D"/><path fill="#1B1F3B" fill-rule="evenodd" d="M218 160h48a37 37 0 0 1 0 74h-20v30h-28zm28 24v26h18a13 13 0 0 0 0-26z"/></g></svg><b>Placio</b><small>Le bon parking, au bon prix</small></div></div>
+<script>try{if(sessionStorage.getItem('placio.splash'))document.getElementById('splash').remove();else sessionStorage.setItem('placio.splash','1')}catch{}</script>
 <div id="map" role="application" aria-label="Carte"></div>
 
 <div class="top">
@@ -335,11 +407,19 @@ const P={
  plus:'<path d="M12 5v14M5 12h14"/>',
  moto:'<circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 9 9h5l4.5 7M14 9l-1-3h3M9 9l3 5h3"/>',
  home2:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
- globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ chev:'<path d="M9 6l6 6-6 6"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+ maps:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+ plug:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>'
 };
+const VB=`<span class="vbadge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${'<path d="M5 12.5l4.5 4.5L19 7.5"/>'}</svg>Propriétaire vérifié</span>`;
 const I=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
+const IO=k=>I(k).replace('class="i"','class="i ol"');
 
-const VERSION='3.0';
+const VERSION='4.0';
 const DURS=[[1,'1 h'],[2,'2 h'],[3,'3 h'],[4,'4 h'],[10,'Journée']];
 const RADS=[[500,'500 m'],[1000,'1 km'],[2000,'2 km']];
 const FILTERS=[['free','Gratuit','gift'],['cov','Couvert','cover'],['pmr','PMR','access'],['ev','Recharge','bolt'],['priv','Accès privé','lock']];
@@ -351,7 +431,7 @@ const OVERPASS=['https://overpass-api.de/api/interpreter','https://maps.mail.ru/
 const S={dest:null,me:null,raw:[],parks:[],best:null,near:null,cheap:null,sel:null,view:'home',eta:null,
  sort:'best',dur:LS.get('dur',2),radius:LS.get('radius',1000),f:Object.assign({free:false,cov:false,pmr:false,ev:false,priv:false},LS.get('f',{})),theme:LS.get('theme','auto')};
 
-const V=Object.assign({h:0,ev:false,type:'car'},LS.get('veh',{}));
+const V=Object.assign({h:0,ev:false,type:'car',nav:'gmaps'},LS.get('veh',{}));
 let favs=LS.get('favs',[]);
 let car=LS.get('car',null);
 /* Horaires OSM simplifiés : renvoie true/false, ou null si format non géré */
@@ -458,7 +538,7 @@ mq.addEventListener?.('change',()=>S.theme==='auto'&&applyTheme());
 $('#theme').onclick=()=>{S.theme={auto:'dark',dark:'light',light:'auto'}[S.theme];LS.set('theme',S.theme);applyTheme();toast(({auto:'Thème automatique',dark:'Mode nuit',light:'Mode jour'})[S.theme])};
 
 const group=()=>({m:[],add(x){this.m.push(x);x.addTo(map);return x},clearLayers(){this.m.forEach(x=>x.remove());this.m=[]},removeLayer(x){x.remove();this.m=this.m.filter(y=>y!==x)}});
-const lay={ads:group(),parks:group(),dest:group(),me:group(),car:group(),route:{clearLayers(){setGeo('garo-route',null);setGeo('garo-walk',null)}}};
+const lay={ads:group(),ev:group(),parks:group(),dest:group(),me:group(),car:group(),route:{clearLayers(){setGeo('garo-route',null);setGeo('garo-walk',null)}}};
 function mark(ll,cls,html='',o={}){
  const el=document.createElement('div');el.className='pw';el.innerHTML=`<div class="${cls}">${html}</div>`;
  if(o.z!=null)el.style.zIndex=o.z;
@@ -543,22 +623,25 @@ function locate(user){
  navigator.geolocation.getCurrentPosition(p=>{
   const first=!S.me;S.me=[p.coords.latitude,p.coords.longitude];drawMe();$('#loc').classList.add('on');
   if(user||(!S.dest&&first))fly(S.me[0],S.me[1],15.5);
+  if(S.pendingLive){const k=S.pendingLive;S.pendingLive=null;startLive(k);return}
   if(S.dest&&first)route(S.sel);
  },()=>{user&&toast('Autorise la localisation pour calculer ton trajet')},{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
 }
 $('#loc').onclick=()=>locate(true);
-if(navigator.geolocation)navigator.geolocation.watchPosition?.(p=>{const was=!S.me;S.me=[p.coords.latitude,p.coords.longitude];drawMe();$('#loc').classList.add('on');if(was&&S.dest)route(S.sel)},()=>{},{enableHighAccuracy:true,maximumAge:20000});
+if(navigator.geolocation)navigator.geolocation.watchPosition?.(p=>{const was=!S.me;S.me=[p.coords.latitude,p.coords.longitude];drawMe();$('#loc').classList.add('on');if(S.pendingLive){const k=S.pendingLive;S.pendingLive=null;return startLive(k)}if(was&&S.dest)route(S.sel);followMe()},()=>{},{enableHighAccuracy:true,maximumAge:20000});
 
 /* ---------- destination ---------- */
 function pickDest(d,o={}){
  if(!d)return;
  showSugg([]);q.blur();q.value=d.name;clr.hidden=false;
- S.dest={name:d.name,sub:d.sub||'',lat:+d.lat,lon:+d.lon,cc:d.cc||''};S.sel=null;S.eta=null;
+ if(!o.live)stopLive();
+ S.dest={name:d.name,sub:d.sub||'',lat:+d.lat,lon:+d.lon,cc:d.cc||''};S.sel=null;S.eta=null;S.evs=null;S.evSel=null;S.evFor=null;S.liveT=0;LIVEFEED.has=false;LIVEFEED.recs=[];
+ if(S.kind==='ads'&&o.live)S.kind='parks';
  if(!o.noRecent)LS.set('rec',[{name:S.dest.name,sub:S.dest.sub,lat:S.dest.lat,lon:S.dest.lon,cc:S.dest.cc},...rec().filter(r=>r.name!==d.name||r.sub!==d.sub)].slice(0,6));
- lay.dest.clearLayers();lay.parks.clearLayers();lay.route.clearLayers();
- lay.dest.add(mark([S.dest.lat,S.dest.lon],'dest','',{z:20}));
+ lay.dest.clearLayers();lay.parks.clearLayers();lay.ev.clearLayers();lay.ads.clearLayers();lay.route.clearLayers();
+ if(!o.live)lay.dest.add(mark([S.dest.lat,S.dest.lon],'dest','',{z:20}));else q.value='';
  setGeo('garo-radius',circle(S.dest.lat,S.dest.lon,S.radius),'Polygon');
- fly(S.dest.lat,S.dest.lon,15.5,{pitch:0,bearing:0});
+ fly(S.dest.lat,S.dest.lon,o.live?15.2:15.5,{pitch:0,bearing:0});
  findParks();route();
 }
 async function pickPoint(e){
@@ -618,35 +701,38 @@ function showParks(els,d,tok,partial){
  if(tok!==pTok)return;
  const selId=S.sel?.id;
  S.raw=mergeFR(els,d).map(parse).filter(p=>p&&p.dist<=S.radius*1.15);S.partial=partial;
+ applyLive();S.liveT=Date.now();
  rank();
  if(selId){S.sel=S.parks.find(p=>p.id===selId)||null}
  const first=S.view==='loading';
- S.view=S.sel?'detail':'results';render();drawParks();
- drawAds();
+ if(['loading','results','detail','error'].includes(S.view)){S.view=S.sel?'detail':'results';const y=body.scrollTop;render();if(!first)body.scrollTop=y}
+ if(S.kind==='ev'){S.evFor=S.dest;findEV()}else{drawParks();drawAds()}
  if(first){snap('mid');fit()}
  if(!partial)lay.dest.m.filter(x=>x._scan).forEach(x=>lay.dest.removeLayer(x));
 }
 let pTok=0;
-async function findParks(){
+async function findParks(o={}){
  const d=S.dest;if(!d)return;const tok=++pTok;
- S.raw=[];S.parks=[];S.ads=[];S.reports={};
- const side=Promise.allSettled([loadFR(),DB.reports(d,S.radius*1.3).then(r=>{if(tok===pTok)S.reports=groupReports(r)}),DB.listings(d,Math.max(S.radius,2000)).then(a=>{if(tok===pTok)S.ads=a})]);
+ if(!o.silent){S.raw=[];S.parks=[];S.ads=[];S.reports={}}
+ S.busy=true;setTimeout(()=>{if(tok===pTok)S.busy=false},60000);
+ const side=Promise.allSettled([loadFR(),fetchLive(d),DB.reports(d,S.radius*1.3).then(r=>{if(tok===pTok)S.reports=groupReports(r)}),DB.listings(d,Math.max(S.radius,2000)).then(a=>{if(tok===pTok)S.ads=a})]);
  await Promise.race([side,wait(2500)]);if(tok!==pTok)return;
  const key=`v3${V.type}:${d.lat.toFixed(4)},${d.lon.toFixed(4)},${S.radius}`;
- const hit=cacheGet(key);
+ const hit=o.fresh?null:cacheGet(key);
+ if(hit&&o.silent){showParks(hit,d,tok,false);S.busy=false;return}
  if(hit){S.view='loading';setGeo('garo-radius',circle(d.lat,d.lon,S.radius),'Polygon');showParks(hit,d,tok,false);return}
- S.view='loading';render();snap('peek');
+ if(!o.silent){S.view='loading';render();snap('peek')}
  const slow=setTimeout(()=>{const m=$('#lmsg');if(m&&tok===pTok)m.textContent='Les serveurs sont chargés, on insiste…'},3500);
- const scan=lay.dest.add(mark([d.lat,d.lon],'scan'));scan._scan=1;setGeo('garo-radius',circle(d.lat,d.lon,S.radius),'Polygon');
+ const scan=lay.dest.add(mark([d.lat,d.lon],'scan'));scan._scan=1;if(o.silent)scan.getElement().style.opacity='.35';setGeo('garo-radius',circle(d.lat,d.lon,S.radius),'Polygon');
  const A=`(around:${S.radius},${d.lat.toFixed(5)},${d.lon.toFixed(5)})`;
  const ql=V.type==='moto'?`[out:json][timeout:30];(nwr["amenity"="parking"]${A};nwr["amenity"="motorcycle_parking"]${A};);out center tags qt;`:`[out:json][timeout:30];nwr["amenity"="parking"]${A};out center tags qt;`;
  let shown=false;
  const full=overpass(ql).then(j=>{const els=j.elements.map(slim).filter(e=>e.lat!=null);cachePut(key,els);showParks(els,d,tok,false);shown=true});
- const backup=wait(4000).then(()=>shown?null:nominatimParks(d,S.radius)).then(j=>{if(!j||shown||tok!==pTok)return;if(j.elements.length){showParks(j.elements,d,tok,true);shown=true;return}return wait(8000).then(()=>{if(!shown&&tok===pTok){showParks([],d,tok,true);shown=true}})});
+ const backup=wait(o.silent?20000:4000).then(()=>shown||(o.silent&&tok!==pTok)?null:nominatimParks(d,S.radius)).then(j=>{if(!j||shown||tok!==pTok)return;if(j.elements.length){showParks(j.elements,d,tok,true);shown=true;return}return wait(8000).then(()=>{if(!shown&&tok===pTok){showParks([],d,tok,true);shown=true}})});
  await Promise.allSettled([full,backup]);
  clearTimeout(slow);if(lay.dest.m.includes(scan))lay.dest.removeLayer(scan);
- if(tok!==pTok)return;
- if(!shown){S.view='error';render()}
+ if(tok!==pTok)return;S.busy=false;
+ if(!shown&&!o.silent){S.view='error';render()}
 }
 function parse(el){
  const t=el.tags||{};const lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon;
@@ -715,7 +801,7 @@ function rank(){
   const cp=p.cap&&p.cap!==true?Math.min(Math.log10(p.cap+1)/2.6,1):.25;
   const inf=(p.named?.5:0)+(p.t.opening_hours?.25:0)+(p.cap?.25:0);
   p.open=isOpen(p.t.opening_hours);
-  p.score=.46*w+.34*pc+.12*cp+.08*inf-(p.priv?.3:0)-(p.cust?.12:0)-(p.open===false?.35:0)-(p.cap&&p.cap!==true&&p.cap<10?.15:0)+(V.ev&&p.ev?.1:0)+(V.type==='moto'?(p.motoOk?.22:-.04):0);
+  p.score=.46*w+.34*pc+.12*cp+.08*inf-(p.priv?.3:0)-(p.cust?.12:0)-(p.open===false?.35:0)-(p.cap&&p.cap!==true&&p.cap<10?.15:0)+(V.ev&&p.ev?.1:0)+(V.type==='moto'?(p.motoOk?.22:-.04):0)+liveBonus(p);
  }
  const by={best:(a,b)=>b.score-a.score,near:(a,b)=>a.dist-b.dist,cheap:(a,b)=>(a.costE??1e9)-(b.costE??1e9)||(a.pr.paid-b.pr.paid)||a.dist-b.dist,big:(a,b)=>((b.cap===true?0:b.cap)||0)-((a.cap===true?0:a.cap)||0)||a.dist-b.dist};
  S.parks=list.sort(by[S.sort]);
@@ -733,6 +819,9 @@ const costStr=p=>p.pr.free?'Gratuit':p.cost!=null?money(p.cost,p.pr.cur):p.est?`
 const costSub=p=>p.pr.free?(p.pr.cond?'sous conditions':'à toute heure'):p.cost!=null?(p.pr.src==='communauté'?'signalé · ':p.pr.src==='officiel'?'officiel · ':'')+'pour '+durLbl():p.est?'estimation '+durLbl():p.pr.paid?'tarif non renseigné':'non renseigné';
 const gm=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=driving`;
 const wz=p=>`https://waze.com/ul?ll=${p.lat},${p.lon}&navigate=yes`;
+const goUrl=p=>V.nav==='waze'?wz(p):gm(p);
+const navName=()=>V.nav==='waze'?'Waze':'Google Maps';
+const otherNav=p=>V.nav==='waze'?`<a class="btn2" href="${gm(p)}" target="_blank" rel="noopener">${I('maps')}Maps</a>`:`<a class="btn2" href="${wz(p)}" target="_blank" rel="noopener">${I('waze')}Waze</a>`;
 const capTxt=p=>p.cap===true||p.cap==null?'places non renseignées':p.cap+' places';
 
 function drawParks(){
@@ -754,7 +843,7 @@ function drawParks(){
   lay.parks.add(mark([p.lat,p.lon],`pin ${cls(p)}${b?' best':''}${s?' sel':''}`,html,{z:s?30:b?25:10,title:p.name,click:()=>select(p)}));
  }
 }
-{let t=0;map.on('zoomend',()=>{if(S.dest&&(S.view==='results'||S.view==='detail')){clearTimeout(t);t=setTimeout(drawParks,120)}})}
+{let t=0;map.on('zoomend',()=>{if(S.dest&&S.kind!=='ev'&&(S.view==='results'||S.view==='detail')){clearTimeout(t);t=setTimeout(drawParks,120)}})}
 function fit(){
  if(!S.dest)return;const pts=[[S.dest.lat,S.dest.lon],...S.parks.slice(0,8).map(p=>[p.lat,p.lon])];
  if(S.best)pts.push([S.best.lat,S.best.lon]);
@@ -770,7 +859,7 @@ function select(p){
 let rTok=0;
 async function route(to){
  const tok=++rTok;lay.route.clearLayers();
- const tgt=to||S.dest;if(!tgt){updEta();return}
+ const tgt=to||S.dest;if(!tgt||(!to&&S.live)){S.eta=null;updEta();return}
  if(to&&S.dest)setGeo('garo-walk',[[to.lon,to.lat],[S.dest.lon,S.dest.lat]]);
  if(!S.me){S.eta=null;updEta();return}
  try{
@@ -799,14 +888,19 @@ function carBlock(){
  <div class="pact"><a class="btn2" href="https://www.google.com/maps/dir/?api=1&destination=${car.lat},${car.lon}&travelmode=walking" target="_blank" rel="noopener">${I('walk')}Retrouver ma voiture</a><button class="btn2" data-a="unpark" style="flex:none;padding:0 16px">Terminer</button></div>`;
 }
 function vHome(){
- const r=rec();
+ const r=rec();const bk=LS.get('bookings',[]);
  return `${carBlock()}<h1>Où va-t-on se garer&nbsp;?</h1>
- <p class="lead">Tape ta destination : Placio compare tous les parkings autour, partout en Europe, et t'envoie au meilleur dans Google Maps.</p>
+ <p class="lead">Tape ta destination en haut pour comparer les parkings, ou choisis :</p>
+ <div class="hero">
+  <button class="hb live" data-a="aroundme"><span class="ic">${I('near')}</span><span><span class="lv"><i></i>En direct</span><b>Parkings autour de moi</b><small>1 km autour de toi · places, prix et dispo actualisés en continu</small></span><span class="arr">${I('chev')}</span></button>
+  <button class="hb book" data-a="book"><span class="ic">${IO('cal')}</span><span><b>Réserver ma place</b><small>Box et places de particuliers et pros, au meilleur prix · propriétaires vérifiés</small></span><span class="arr">${I('chev')}</span></button>
+ </div>
  ${vehSeg()}
- <div class="qa"><button data-a="aroundme"><span class="ic" style="background:var(--brand)">${I('near')}</span><span><b>Autour de moi</b><small>parkings proches</small></span></button><button data-a="cheapme"><span class="ic" style="background:var(--mint)">${I('gift')}</span><span><b>Gratuit</b><small>autour de moi</small></span></button><button data-a="publish"><span class="ic" style="background:#7B3FF2">${I('plus')}</span><span><b>Proposer mon parking</b><small>place, box, moto</small></span></button><button data-a="mine"><span class="ic" style="background:var(--ink);color:var(--bg)">${I('home2')}</span><span><b>Mes annonces</b><small>${LS.get('myads',[]).length||'aucune'} · booster</small></span></button></div>
+ <div class="qa"><button data-a="evme"><span class="ic c-ev">${I('bolt')}</span><span><b>Bornes de recharge</b><small>dans les parkings</small></span></button><button data-a="cheapme"><span class="ic" style="background:var(--mint)">${I('gift')}</span><span><b>Gratuit</b><small>autour de moi</small></span></button><button data-a="publish"><span class="ic" style="background:#7B3FF2">${I('plus')}</span><span><b>Louer mon parking</b><small>place, box, moto</small></span></button><button data-a="mine"><span class="ic" style="background:var(--ink);color:var(--bg)">${I('home2')}</span><span><b>Mon espace</b><small>${LS.get('myads',[]).length} annonce${LS.get('myads',[]).length>1?'s':''} · ${bk.length} résa</small></span></button></div>
  ${favs.length?`<h4>Favoris</h4><ul class="rec">${favs.map((d,i)=>`<li><button data-a="fav" data-i="${i}"><span class="ic" style="color:var(--sun)">${I('star')}</span><span><b>${esc(d.name)}</b><small>${esc(d.sub)}</small></span></button></li>`).join('')}</ul>`:''}
  ${r.length?`<h4>Récents</h4><ul class="rec">${r.map((d,i)=>`<li><button data-a="recent" data-i="${i}"><span class="ic">${I('clock')}</span><span><b>${esc(d.name)}</b><small>${esc(d.sub)}</small></span></button></li>`).join('')}</ul>`:''}
- <details class="veh"><summary>${I('car')}Mon véhicule<small>${V.h?'hauteur '+String(V.h).replace('.',',')+' m':'non renseigné'}${V.ev?' · électrique':''}</small></summary>
+ <details class="veh"><summary>${I('car')}Réglages<small>${V.nav==='waze'?'Waze':'Google Maps'}${V.h?' · '+String(V.h).replace('.',',')+' m':''}${V.ev?' · électrique':''}</small></summary>
+  <div class="setrow"><span>Navigation<br><small class="mut">app ouverte par « Y aller »</small></span><div class="seg" role="group" aria-label="Application de navigation"><button data-a="nav" data-v="gmaps" class="${V.nav!=='waze'?'on':''}" style="padding:0 10px">Maps</button><button data-a="nav" data-v="waze" class="${V.nav==='waze'?'on':''}" style="padding:0 10px">Waze</button></div></div>
   <div class="vrow"><label for="vh">Hauteur (m)<br><small class="mut">exclut les parkings trop bas</small></label><input id="vh" type="text" inputmode="decimal" autocomplete="off" step="0.05" min="0" max="4" placeholder="1,60" value="${V.h||''}"></div>
   <div class="vrow"><label for="vev">Voiture électrique<br><small class="mut">priorité aux bornes de recharge</small></label><span class="sw"><input id="vev" type="checkbox" ${V.ev?'checked':''}><span></span></span></div>
  </details>
@@ -822,7 +916,9 @@ function vError(){
 const isFav=()=>S.dest&&favs.some(f=>Math.abs(f.lat-S.dest.lat)<1e-5&&Math.abs(f.lon-S.dest.lon)<1e-5);
 function head(){
  const n=S.parks.length,fv=isFav();
- return `<div class="rh"><div><h2>${esc(S.dest.name)}</h2><p class="mut sub2">${n?`${n} parking${n>1?'s':''} à moins de ${fmtD(S.radius)}`:'Aucun parking trouvé'}${S.low?` · ${S.low} trop bas exclu${S.low>1?'s':''}`:''}</p></div><div class="acts"><button class="ib fav${fv?' on':''}" data-a="togglefav" aria-label="${fv?'Retirer des favoris':'Ajouter aux favoris'}" aria-pressed="${fv}">${I('starO')}</button><button class="ib" data-a="home" aria-label="Nouvelle recherche">${I('x')}</button></div></div>`;
+ return `<div class="rh"><div><h2>${esc(S.dest.name)}</h2><p class="mut sub2">${S.kind==='ev'?(S.evList?`${S.evList.length} borne${S.evList.length>1?'s':''} en parking à moins de ${fmtD(S.radius)}`:'Recherche des bornes…'):n?`${n} parking${n>1?'s':''} à moins de ${fmtD(S.radius)}`:'Aucun parking trouvé'}${S.low?` · ${S.low} trop bas exclu${S.low>1?'s':''}`:''}</p></div><div class="acts"><button class="ib fav${fv?' on':''}" data-a="togglefav" aria-label="${fv?'Retirer des favoris':'Ajouter aux favoris'}" aria-pressed="${fv}">${I('starO')}</button><button class="ib" data-a="home" aria-label="Nouvelle recherche">${I('x')}</button></div></div>
+ ${S.live?`<div class="livebar"><i></i>En direct · 1 km autour de toi<span id="liveago">${liveAgo()}</span></div>`:LIVEFEED.has?`<div class="livebar"><i></i>Places libres en direct<span id="liveago">${liveAgo()}</span></div>`:''}
+ ${S.live?'':`<div class="direct"><small>Aller directement à ${esc(S.dest.name)}</small><a href="${gm(S.dest)}" target="_blank" rel="noopener">${I('maps')}Maps</a><a href="${wz(S.dest)}" target="_blank" rel="noopener">${I('waze')}Waze</a></div>`}`;
 }
 function controls(){
  return `${vehSeg()}<div class="ctl"><label>Durée de stationnement</label><div class="seg" role="group" aria-label="Durée">${DURS.map(([v,l])=>`<button data-a="dur" data-v="${v}" class="${v===S.dur?'on':''}" aria-pressed="${v===S.dur}">${l}</button>`).join('')}</div>
@@ -832,22 +928,24 @@ function controls(){
 function bestCard(b){
  return `<div class="best"><div class="bt"><span class="tag">${I('star')}Meilleur choix</span><span>${b.walk} min à pied</span></div>
  <h3>${esc(b.name)}</h3><p class="sub">${esc(b.kind)} · ${capTxt(b)}${b.cust?' · clients':''}${b.open===true?' · ouvert':b.open===false?' · fermé':''}</p>
- <div class="bstats"><div><b>${costStr(b)}</b><small>${costSub(b)}</small></div><div><b>${fmtD(b.dist)}</b><small>de ta destination</small></div><div><b>${b.cap&&b.cap!==true?b.cap:'—'}</b><small>places</small></div></div>
- <div class="bact"><a class="go" href="${gm(b)}" target="_blank" rel="noopener">${I('nav')}Y aller</a><button class="ghost" data-a="sel" data-id="${b.id}">Détails</button></div></div>`;
+ <div class="bstats"><div><b>${costStr(b)}</b><small>${costSub(b)}</small></div><div><b>${fmtD(b.dist)}</b><small>de ta destination</small></div>${b.live?`<div><b>${b.live.closed?'Fermé':b.live.free}</b><small>${b.live.closed?'en ce moment':'places libres'}${b.live.total?' / '+b.live.total:''}</small></div>`:`<div><b>${b.cap&&b.cap!==true?b.cap:'—'}</b><small>places</small></div>`}</div>
+ <div class="bact"><a class="go" href="${goUrl(b)}" target="_blank" rel="noopener">${I('nav')}Y aller</a><button class="ghost" data-a="sel" data-id="${b.id}">Détails</button></div></div>`;
 }
 function row(p){
  const tags=[p===S.best?'<span class="mini y">Meilleur choix</span>':'',p.open===true?'<span class="mini g">Ouvert</span>':p.open===false?'<span class="mini r">Fermé</span>':'',p.ev&&V.ev?'<span class="mini g">Recharge</span>':'',p===S.near&&p!==S.best?'<span class="mini">Le plus proche</span>':'',p===S.cheap&&p!==S.best?'<span class="mini">Le moins cher</span>':'',p.priv?'<span class="mini">Accès privé</span>':'',p.cust?'<span class="mini">Clients</span>':''].join('');
- return `<li><button class="row${p===S.sel?' sel':''}" data-a="sel" data-id="${p.id}"><span class="ps ${cls(p)}">P</span><span class="rm"><b>${esc(p.name)}</b><small>${esc(p.kind)} · ${p.walk} min à pied${p.cap&&p.cap!==true?` · ${p.cap} pl.`:''}</small>${tags}</span><span class="rc"><b>${costStr(p)}</b><small>${costSub(p)}</small></span></button></li>`;
+ const lt=liveTag(p);
+ return `<li><button class="row${p===S.sel?' sel':''}" data-a="sel" data-id="${p.id}"><span class="ps ${cls(p)}">P</span><span class="rm"><b>${esc(p.name)}</b><small>${esc(p.kind)} · ${p.walk} min à pied${p.cap&&p.cap!==true?` · ${p.cap} pl.`:''}</small>${lt}${tags}</span><span class="rc"><b>${costStr(p)}</b><small>${costSub(p)}</small></span></button></li>`;
 }
-const KINDS=[['all','Tout'],['parks','Parkings'],['ads','À louer']];
+const KINDS=[['parks','Parkings'],['ev','Bornes'],['ads','À louer']];
 function adsSection(){
- const ads=visAds();if(S.kind==='parks')return '';
+ const ads=visAds();if(S.kind==='ev')return '';
  return `<div class="adsec"><h4>Places & box à louer${ads.length?` · ${ads.length}`:''}</h4>${ads.length?`<ul class="list">${ads.map(adRow).join('')}</ul>`:'<p class="mut">Aucune annonce par ici pour l’instant.</p>'}<button class="btn2" data-a="publish" style="width:100%;margin-top:10px">${I('plus')}Proposer mon parking ici</button></div>`;
 }
 function vResults(){
  const n=S.parks.length;
  const ktabs=`<div class="seg" role="tablist" style="margin-bottom:12px">${KINDS.map(([k,l])=>`<button role="tab" data-a="kind" data-v="${k}" class="${S.kind===k?'on':''}" aria-selected="${S.kind===k}">${l}</button>`).join('')}</div>`;
  if(S.kind==='ads')return head()+ktabs+adsSection();
+ if(S.kind==='ev')return head()+ktabs+vEV();
  if(!n)return head()+ktabs+controls()+`<div class="empty"><h2>Rien par ici</h2><p>${S.raw.length?'Aucun parking ne correspond à tes filtres.':`Aucun parking référencé dans ${fmtD(S.radius)}.`}${S.partial?' La recherche continue en arrière-plan.':''}</p>${S.raw.length?'<button class="btn" data-a="nofilter">Retirer les filtres</button>':S.radius<2000?'<button class="btn" data-a="widen">Élargir à 2 km</button>':''}</div>`;
  return head()+ktabs+(S.best?bestCard(S.best):'')+controls()+
  `<div class="tabs" role="tablist">${SORTS.map(([k,l])=>`<button role="tab" data-a="sort" data-v="${k}" class="${S.sort===k?'on':''}" aria-selected="${S.sort===k}">${l}</button>`).join('')}</div>
@@ -867,6 +965,7 @@ function vDetail(){
   ['Véhicules',p.moto?'Motos et scooters':p.motoOk?'Voitures et motos':null],
   ['Conditions',p.pr.cond,1],
   ['Horaires',t.opening_hours&&((p.open===true?'Ouvert maintenant · ':p.open===false?'Fermé maintenant · ':'')+(t.opening_hours==='24/7'?'24h/24, 7j/7':t.opening_hours)),1],
+  ['Places libres',p.live&&`${p.live.closed?'Fermé':p.live.free+(p.live.total?' sur '+p.live.total:'')} · en direct (${p.live.src})`,1],
   ['Places totales',p.cap===true?'Oui':p.cap],
   ['Places PMR',p.pmr===true?'Oui':p.pmr],
   ['Bornes de recharge',p.ev===true?'Oui':p.ev],
@@ -881,9 +980,9 @@ function vDetail(){
  ].filter(f=>f[1]!=null&&f[1]!=='');
  const hl=cls(p);
  return `<div class="dh"><button class="ib" data-a="back" aria-label="Retour">${I('back')}</button><div><h2>${esc(p.name)}</h2><p class="mut" id="addr">${esc(p.addr||p.raddr||'Recherche de l’adresse…')}</p></div></div>
- <div class="kpis"><div class="k hl ${hl}"><small>Prix ${p.pr.free?'':durLbl()}</small><b>${costStr(p)}</b></div><div class="k"><small>Places</small><b>${p.cap&&p.cap!==true?p.cap:'?'}</b></div><div class="k"><small>À pied</small><b>${p.walk} min</b></div></div>
- <a class="cta" href="${gm(p)}" target="_blank" rel="noopener">${I('nav')}Y aller avec Google Maps</a>
- <div class="alt"><a class="btn2" href="${wz(p)}" target="_blank" rel="noopener">${I('waze')}Waze</a><button class="btn2" data-a="share">${I('share')}Partager</button><button class="btn2" data-a="park">${I('car')}Garé ici</button></div>
+ <div class="kpis"><div class="k hl ${hl}"><small>Prix ${p.pr.free?'':durLbl()}</small><b>${costStr(p)}</b></div>${p.live?`<div class="k" style="background:color-mix(in srgb,var(--${p.live.free?'mint':'coral'}) 16%,transparent)"><small>Libres maintenant</small><b>${p.live.closed?'Fermé':p.live.free}${p.live.total?`<small style="display:inline;font-size:13px"> / ${p.live.total}</small>`:''}</b></div>`:`<div class="k"><small>Places</small><b>${p.cap&&p.cap!==true?p.cap:'?'}</b></div>`}<div class="k"><small>À pied</small><b>${p.walk} min</b></div></div>
+ <a class="cta" href="${goUrl(p)}" target="_blank" rel="noopener">${I('nav')}Y aller avec ${navName()}</a>
+ <div class="alt">${otherNav(p)}<button class="btn2" data-a="share">${I('share')}Partager</button><button class="btn2" data-a="park">${I('car')}Garé ici</button></div>
  <div class="comm"><span>${p.pr.reports?`${p.pr.reports} prix signalé${p.pr.reports>1?'s':''} par la communauté`:'Aucun prix signalé pour l’instant'}<small>${p.pr.lastReport?'Dernier signalement le '+new Date(p.pr.lastReport).toLocaleDateString('fr-FR'):'Aide les autres : indique le prix affiché à l’entrée.'}</small></span><button data-a="report">${I('euro')}Signaler le prix</button>${p.pr.ph!=null||p.pr.free?`<button data-a="okprice">${I('check')}Prix correct</button>`:''}</div>
  ${p.priv?'<p class="src">Attention : ce parking est indiqué à accès privé.</p>':''}
  <dl class="facts">${facts.map(([k,v,w])=>`<div class="${w?'w':''}"><dt>${k}</dt><dd>${k==='Site web'?`<a href="${esc(/^https?:/i.test(v)?v:'https://'+v)}" target="_blank" rel="noopener" style="color:var(--brand)">${esc(v)}</a>`:esc(v)}</dd></div>`).join('')}</dl>
@@ -891,7 +990,7 @@ function vDetail(){
 }
 function render(){
  const v=S.view;
- body.innerHTML=v==='home'?vHome():v==='loading'?vLoading():v==='error'?vError():v==='publish'?vPublish():v==='mine'?vMine():v==='ad'&&S.ad?vAd():v==='report'&&S.sel?vReport():v==='detail'&&S.sel?vDetail():vResults();
+ body.innerHTML=v==='book'&&S.bk?vBook():v==='reserve'&&S.ad&&S.bk?vReserve():v==='booked'&&S.booked?vBooked():v==='evd'&&S.evSel?vEVDetail():v==='home'?vHome():v==='loading'?vLoading():v==='error'?vError():v==='publish'?vPublish():v==='mine'?vMine():v==='ad'&&S.ad?vAd():v==='report'&&S.sel?vReport():v==='detail'&&S.sel?vDetail():vResults();
  if(v!=='results')body.scrollTop=0;
 }
 
@@ -901,7 +1000,21 @@ body.addEventListener('click',async e=>{
  if(a==='recent')return pickDest(rec()[+b.dataset.i]);
  if(a==='fav')return pickDest(favs[+b.dataset.i]);
  if(a==='veht'){V.type=b.dataset.v;LS.set('veh',V);toast(V.type==='moto'?'Mode moto : parkings et places moto':'Mode voiture');if(S.dest)return findParks();const y=body.scrollTop;render();body.scrollTop=y;return}
- if(a==='kind'){S.kind=b.dataset.v;render();drawAds();return}
+ if(a==='kind'){setKind(b.dataset.v);render();return}
+ if(a==='nav'){V.nav=b.dataset.v;LS.set('veh',V);toast('Navigation : '+navName());const y=body.scrollTop;render();body.scrollTop=y;return}
+ if(a==='evme')return startLive('ev');
+ if(a==='book')return openBook();
+ if(a==='bkhome'){S.view=S.dest?(S.sel?'detail':'results'):'home';lay.ads.clearLayers();if(S.dest){lay.dest.clearLayers();if(!S.live)lay.dest.add(mark([S.dest.lat,S.dest.lon],'dest','',{z:20}));setGeo('garo-radius',circle(S.dest.lat,S.dest.lon,S.radius),'Polygon');setKind(S.kind);fit()}else{lay.dest.clearLayers();setGeo('garo-radius',null)}render();snap(S.dest?'mid':'peek');return}
+ if(a==='bkh'){S.bk.h=+b.dataset.v;const y=body.scrollTop;render();body.scrollTop=y;drawBookPins();return}
+ if(a==='bkme'){S.bk.dest={name:'Autour de moi',sub:'Ta position',lat:S.me[0],lon:S.me[1]};return loadBook()}
+ if(a==='bkad'){S.adFrom='book';openAd(b.dataset.id);return}
+ if(a==='reserve'){if(b.dataset.id){S.adFrom='book';const ad=(S.bk?.ads||[]).find(x=>x.id===b.dataset.id);if(ad)S.ad=ad}if(!S.ad)return;initBk();S.view='reserve';render();snap('full');return}
+ if(a==='rsvback'){S.view='ad';render();return}
+ if(a==='evsel'){const e=(S.evList||[]).find(x=>x.id===b.dataset.id);if(e)selEV(e);return}
+ if(a==='evback'){S.evSel=null;S.view='results';render();drawEV();route();fit();map.easeTo({pitch:0,duration:500});return}
+ if(a==='evsort'){S.evSort=b.dataset.v;rankEV();const y=body.scrollTop;render();body.scrollTop=y;drawEV();return}
+ if(a==='evf'){S.evf=S.evf||{};S.evf[b.dataset.k]=!S.evf[b.dataset.k];rankEV();const y=body.scrollTop;render();body.scrollTop=y;drawEV();return}
+ if(a==='cancelbk'){LS.set('bookings',LS.get('bookings',[]).filter(x=>x.id!==b.dataset.id));render();return}
  if(a==='ad'){openAd(b.dataset.id);return}
  if(a==='publish'){S.pub=S.pub||{kind:'place',owner:'part',boost:0};S.view='publish';render();snap('full');return}
  if(a==='mine'){S.view='mine';render();snap('full');return}
@@ -914,40 +1027,56 @@ body.addEventListener('click',async e=>{
   const mine=LS.get('myads',[]);const ad=mine.find(x=>x.id===id);if(ad){ad.boost_until=new Date(Date.now()+d*864e5).toISOString();LS.set('myads',mine);toast(`Mode démo : annonce mise en avant ${d===1?'24 h':d+' jours'}`);render()}return}
  if(a==='delad'){LS.set('myads',LS.get('myads',[]).filter(x=>x.id!==b.dataset.id));render();return}
  if(a==='togglefav'){if(isFav())favs=favs.filter(f=>!(Math.abs(f.lat-S.dest.lat)<1e-5&&Math.abs(f.lon-S.dest.lon)<1e-5));else favs=[{name:S.dest.name,sub:S.dest.sub,lat:S.dest.lat,lon:S.dest.lon,cc:S.dest.cc},...favs].slice(0,8);LS.set('favs',favs);toast(isFav()?'Ajouté aux favoris':'Retiré des favoris');const y=body.scrollTop;render();body.scrollTop=y;return}
- if(a==='aroundme'||a==='cheapme'){
+ if(a==='aroundme')return startLive('parks');
+ if(a==='cheapme'){
   if(!S.me){locate(true);toast('Active la localisation, puis réessaie');return}
-  if(a==='cheapme'){S.f.free=true;LS.set('f',S.f)}
-  return pickDest({name:'Autour de moi',sub:'Ta position actuelle',lat:S.me[0],lon:S.me[1],cc:revCC},{noRecent:true});
+  S.f.free=true;LS.set('f',S.f);return startLive('parks');
  }
  if(a==='park'){const p=S.sel;car={lat:p.lat,lon:p.lon,name:p.name,t:Date.now(),dur:p.pr.free?0:(S.dur===10?0:S.dur)};LS.set('car',car);drawCar();toast(car.dur?`Minuteur lancé : ${S.dur} h`:'Emplacement enregistré');return}
  if(a==='unpark'){car=null;LS.set('car',null);drawCar();render();return}
  if(a==='share'){const p=S.sel;const url=gm(p);const text=`${p.name} : ${costStr(p)}${p.cost!=null&&!p.pr.free?' pour '+durLbl():''}, ${p.walk} min à pied`;
   try{if(navigator.share){await navigator.share({title:p.name,text,url});return}}catch(err){if(err.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+' '+url);toast('Lien copié')}catch{toast(url)}return}
- if(a==='home'){S.dest=null;S.sel=null;S.parks=[];S.raw=[];S.eta=null;pTok++;rTok++;lay.dest.clearLayers();lay.parks.clearLayers();lay.route.clearLayers();setGeo('garo-radius',null);map.easeTo({pitch:0,duration:600});q.value='';clr.hidden=true;S.view='home';render();updEta();snap('peek');return}
+ if(a==='home'){stopLive();S.kind='parks';S.evs=null;S.evSel=null;evTok++;lay.ev.clearLayers();lay.ads.clearLayers();S.dest=null;S.sel=null;S.parks=[];S.raw=[];S.eta=null;pTok++;rTok++;lay.dest.clearLayers();lay.parks.clearLayers();lay.route.clearLayers();setGeo('garo-radius',null);map.easeTo({pitch:0,duration:600});q.value='';clr.hidden=true;S.view='home';render();updEta();snap('peek');return}
  if(a==='retry')return findParks();
- if(a==='widen'){S.radius=2000;LS.set('radius',2000);return findParks()}
+ if(a==='widen'){S.radius=2000;if(!S.live)LS.set('radius',2000);if(S.kind==='ev')S.evs=null;setGeo('garo-radius',circle(S.dest.lat,S.dest.lon,2000),'Polygon');return findParks()}
  if(a==='nofilter'){for(const k in S.f)S.f[k]=false;LS.set('f',S.f);rank();render();drawParks();return}
  if(a==='sel'){const p=S.parks.find(x=>x.id===b.dataset.id);if(p)select(p);return}
- if(a==='back'&&S.view==='ad'){S.ad=null;S.view=S.dest?(S.sel?'detail':'results'):'home';render();if(!S.dest)snap('peek');return}
+ if(a==='back'&&S.view==='ad'){S.ad=null;if(S.adFrom==='book'&&S.bk){S.adFrom=null;S.view='book';render();drawBookPins();return}S.view=S.dest?(S.sel?'detail':'results'):'home';render();if(!S.dest)snap('peek');return}
  if(a==='back'){S.sel=null;map.easeTo({pitch:0,duration:500});S.view='results';render();drawParks();route();fit();return}
  if(a==='dur'){S.dur=+b.dataset.v;LS.set('dur',S.dur)}
- if(a==='rad'){S.radius=+b.dataset.v;LS.set('radius',S.radius);return findParks()}
+ if(a==='rad'){S.radius=+b.dataset.v;if(!S.live)LS.set('radius',S.radius);return findParks()}
  if(a==='f'){S.f[b.dataset.k]=!S.f[b.dataset.k];LS.set('f',S.f)}
  if(a==='sort')S.sort=b.dataset.v;
  if(a==='copy'&&S.sel){const p=S.sel;const txt=(p.addr||p.raddr||`${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}`);try{await navigator.clipboard.writeText(p.name+', '+txt);toast('Adresse copiée')}catch{toast(txt)}return}
  if(['dur','f','sort'].includes(a)){const y=body.scrollTop;rank();render();drawParks();body.scrollTop=y}
 });
 
+/* recherche de destination dans « Réserver ma place » */
+let bkT=0,bkItems=[];
+body.addEventListener('input',e=>{
+ if(e.target.id!=='bkq')return;const v=e.target.value.trim();clearTimeout(bkT);const ul=$('#bksg');
+ if(v.length<3){ul.innerHTML='';return}
+ bkT=setTimeout(()=>{ul.innerHTML='<li class="msg">Recherche…</li>';geocode(v).then(r=>{if($('#bkq')?.value.trim()!==v)return;bkItems=r;ul.innerHTML=r.length?r.map((d,i)=>`<li><button type="button" data-a="bkpick" data-i="${i}"><span class="ic">${I('pin')}</span><span><b>${esc(d.name)}</b><small>${esc(d.sub)}</small></span></button></li>`).join(''):'<li class="msg">Aucun lieu trouvé</li>'}).catch(err=>{if(err.name!=='AbortError')ul.innerHTML='<li class="msg">Recherche impossible</li>'})},300);
+});
+body.addEventListener('keydown',e=>{if(e.target.id==='bkq'&&e.key==='Enter'){e.preventDefault();if(bkItems[0]){S.bk.dest=bkItems[0];loadBook()}}});
+body.addEventListener('pointerdown',e=>{if(e.target.closest('#bksg'))e.preventDefault()});
+body.addEventListener('click',e=>{const b=e.target.closest('[data-a="bkpick"]');if(!b)return;const d=bkItems[+b.dataset.i];if(d){S.bk.dest={name:d.name,sub:d.sub,lat:+d.lat,lon:+d.lon,cc:d.cc};loadBook()}});
 body.addEventListener('change',e=>{
+ const id=e.target.id;
+ if(id==='pproof'||id==='pidoc'){const fl=e.target.files?.[0];if(!fl)return;if(fl.size>10*1024*1024){toast('Fichier trop lourd (10 Mo max)');return}savePubForm();S.pubFiles=S.pubFiles||{};S.pubFiles[id==='pproof'?'proof':'id']=fl;const y=body.scrollTop;render();body.scrollTop=y;return}
+ if(id==='pptype'){savePubForm();return}
+ if(id==='bkfrom'){S.bk.from=e.target.value;return}
+ if(id==='bkkind'){S.bk.kind=e.target.value;const y=body.scrollTop;render();body.scrollTop=y;drawBookPins();return}
+ if(id==='bkver'){S.bk.ver=e.target.checked;const y=body.scrollTop;render();body.scrollTop=y;drawBookPins();return}
  if(e.target.id==='vh'){V.h=Math.max(0,Math.min(4,parseFloat(String(e.target.value).replace(',','.'))||0));LS.set('veh',V);toast(V.h?`Hauteur enregistrée : ${String(V.h).replace('.',',')} m`:'Hauteur effacée')}
  if(e.target.id==='vev'){V.ev=e.target.checked;LS.set('veh',V)}
- const sm=body.querySelector('.veh summary small');if(sm)sm.textContent=(V.h?'hauteur '+String(V.h).replace('.',',')+' m':'non renseigné')+(V.ev?' · électrique':'');
+ const sm=body.querySelector('.veh summary small');if(sm)sm.textContent=(V.nav==='waze'?'Waze':'Google Maps')+(V.h?' · '+String(V.h).replace('.',',')+' m':'')+(V.ev?' · électrique':'');
 });
 /* ================= Données communautaires & annonces ================= */
 const CFG=window.PLACIO_CFG||{};
 const REMOTE=!!(CFG.supabaseUrl&&CFG.supabaseKey);
-S.ads=[];S.reports={};S.kind='all';
+S.ads=[];S.reports={};S.kind='parks';
 const sbH=(x={})=>({apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey,...x});
 const bbox=(d,r)=>{const dl=r/111000,dn=r/(111000*Math.cos(d.lat*Math.PI/180));return[d.lat-dl,d.lat+dl,d.lon-dn,d.lon+dn]};
 const inBox=(x,b)=>x.lat>=b[0]&&x.lat<=b[1]&&x.lon>=b[2]&&x.lon<=b[3];
@@ -967,6 +1096,13 @@ const DB={
   const b=bbox(d,r);let out=LS.get('myads',[]).filter(a=>a.status==='active'&&(!a.expires_at||new Date(a.expires_at)>new Date()));
   if(REMOTE){try{const res=await fetchT(`${CFG.supabaseUrl}/rest/v1/listings?select=*&lat=gte.${b[0]}&lat=lte.${b[1]}&lon=gte.${b[2]}&lon=lte.${b[3]}&limit=200`,{headers:sbH()},8000);if(res.ok){const rem=await res.json();const ids=new Set(rem.map(a=>a.id));out=[...rem,...out.filter(a=>!ids.has(a.id)&&a.demo)]}}catch{}}
   return out.filter(a=>inBox(a,b));
+ },
+ async addProof(x){
+  const res=await fetchT(`${CFG.supabaseUrl}/rest/v1/listing_proofs`,{method:'POST',headers:sbH({'Content-Type':'application/json',Prefer:'return=minimal'}),body:JSON.stringify(x)},10000);if(!res.ok)throw new Error(await res.text());
+ },
+ async addBooking(x){
+  if(!REMOTE||x.example)return;
+  const {example,...row}=x;const res=await fetchT(`${CFG.supabaseUrl}/rest/v1/bookings`,{method:'POST',headers:sbH({'Content-Type':'application/json',Prefer:'return=minimal'}),body:JSON.stringify(row)},10000);if(!res.ok)throw new Error(await res.text());
  },
  async addListing(a){
   if(REMOTE){const res=await fetchT(`${CFG.supabaseUrl}/rest/v1/listings`,{method:'POST',headers:sbH({'Content-Type':'application/json',Prefer:'return=minimal'}),body:JSON.stringify(a)},10000);if(!res.ok)throw new Error(await res.text())}
@@ -1033,23 +1169,26 @@ function visAds(){
  return (S.ads||[]).map(a=>({...a,dist:hav([+a.lat,+a.lon],[S.dest.lat,S.dest.lon])})).filter(a=>a.dist<=Math.max(S.radius,2000)&&(V.type==='moto'||a.kind!=='moto')).sort((a,b)=>boosted(b)-boosted(a)||a.dist-b.dist);
 }
 function drawAds(){
- lay.ads.clearLayers();if(S.kind==='parks')return;
+ lay.ads.clearLayers();if(S.kind==='ev'||S.view==='book')return;
  for(const a of visAds()){const b=boosted(a);lay.ads.add(mark([+a.lat,+a.lon],`pin ad${b?' boost':''}`,`${b?I('star'):''}${esc(a.kind==='box'?'Box ':'')}${esc(adPrice(a))}`,{z:b?28:12,title:a.title,click:()=>openAd(a.id)}))}
 }
-function openAd(id){const a=visAds().find(x=>x.id===id)||LS.get('myads',[]).find(x=>x.id===id);if(!a)return;S.ad=a;S.view='ad';render();snap('mid');fitPts([[+a.lat,+a.lon],[S.dest?.lat??+a.lat,S.dest?.lon??+a.lon]],17,{pitch:40});}
+function openAd(id){const a=(S.adFrom==='book'?bookList().find(x=>x.id===id):null)||visAds().find(x=>x.id===id)||LS.get('myads',[]).find(x=>x.id===id);if(!a)return;S.ad=a;S.view='ad';render();snap('mid');fitPts([[+a.lat,+a.lon],[S.dest?.lat??+a.lat,S.dest?.lon??+a.lon]],17,{pitch:40});}
 function adRow(a){
  const b=boosted(a);
- return `<li><button class="row" data-a="ad" data-id="${esc(a.id)}"><span class="ps c-ad">${a.kind==='box'?I('lock'):a.kind==='moto'?'M':'P'}</span><span class="rm"><b>${esc(a.title)}</b><small>${esc(ADKIND[a.kind]||'Annonce')} · ${a.owner_type==='pro'?'Pro':'Particulier'} · ${Math.max(1,Math.round(a.dist*1.3/78))} min à pied</small>${b?'<span class="mini y">Sponsorisé</span>':''}${a.demo?'<span class="mini">Démo</span>':''}</span><span class="rc"><b>${esc(adPrice(a))}</b><small>annonce</small></span></button></li>`;
+ return `<li><button class="row" data-a="ad" data-id="${esc(a.id)}"><span class="ps c-ad">${a.kind==='box'?I('lock'):a.kind==='moto'?'M':'P'}</span><span class="rm"><b>${esc(a.title)}</b><small>${esc(ADKIND[a.kind]||'Annonce')} · ${a.owner_type==='pro'?'Pro':'Particulier'} · ${Math.max(1,Math.round(a.dist*1.3/78))} min à pied</small>${isVerified(a)?VB:''}${b?'<span class="mini y">Sponsorisé</span>':''}${a.demo?'<span class="mini">Démo</span>':''}</span><span class="rc"><b>${esc(adPrice(a))}</b><small>annonce</small></span></button></li>`;
 }
 function vAd(){
  const a=S.ad;const tel=a.contact_phone,mail=a.contact_email;
  const prices=[['À l’heure',a.price_hour,'/h'],['À la journée',a.price_day,'/j'],['Au mois',a.price_month,'/mois']].filter(x=>x[1]);
  return `<div class="dh"><button class="ib" data-a="back" aria-label="Retour">${I('back')}</button><div><h2>${esc(a.title)}</h2><p class="mut">${esc(ADKIND[a.kind]||'Annonce')} · ${a.owner_type==='pro'?'Professionnel':'Particulier'}${a.address?' · '+esc(a.address):''}</p></div></div>
- ${boosted(a)?'<p><span class="mini y">Sponsorisé</span></p>':''}
+ <p>${boosted(a)?'<span class="mini y">Sponsorisé</span>':''}${isVerified(a)?VB:''}${a.example?'<span class="mini">Exemple</span>':''}</p>
  <div class="kpis">${prices.map(x=>`<div class="k"><small>${x[0]}</small><b>${esc(money(+x[1],a.cur||'EUR'))}</b></div>`).join('')||'<div class="k"><small>Prix</small><b>Sur demande</b></div>'}</div>
+ ${isVerified(a)?`<div class="vbig">${I('check')}<span><b>Propriétaire vérifié</b><small>Justificatif de propriété ou de location contrôlé par Placio.</small></span></div>`:`<div class="vbig warn">${I('shield')}<span><b>Propriétaire pas encore vérifié</b><small>Ne paie jamais avant d’avoir vu la place.</small></span></div>`}
+ ${S.bk&&adTotal(a,S.bk.h)!=null?`<div class="sum tot" style="margin-top:8px"><span>Pour ${bkLbl(S.bk.h)}</span><b>${esc(money(adTotal(a,S.bk.h),a.cur||'EUR'))}</b></div>`:''}
+ <button class="cta" data-a="reserve" style="width:100%;border:0;background:#7B3FF2;box-shadow:0 10px 24px rgba(123,63,242,.35)">${IO('cal')}Réserver cette place</button>
  ${a.description?`<p style="margin-top:14px;white-space:pre-line">${esc(a.description)}</p>`:''}
  <div class="alt" style="margin-top:14px">${tel?`<a class="btn2" href="tel:${esc(tel.replace(/\s/g,''))}">${I('phone')}${esc(tel)}</a>`:''}${mail?`<a class="btn2" href="mailto:${esc(mail)}?subject=${encodeURIComponent('Annonce Placio : '+a.title)}">${I('mail')}E-mail</a>`:''}</div>
- <a class="cta" href="${gm({lat:+a.lat,lon:+a.lon})}" target="_blank" rel="noopener">${I('nav')}Itinéraire Google Maps</a>
+ <a class="btn2" style="width:100%;margin-top:8px" href="${goUrl({lat:+a.lat,lon:+a.lon})}" target="_blank" rel="noopener">${I('nav')}Itinéraire ${navName()}</a>
  <p class="src">Annonce publiée par son propriétaire. Placio ne gère pas la location : convenez des conditions directement avec l’annonceur.</p>`;
 }
 /* ---------- signaler un prix ---------- */
@@ -1063,7 +1202,7 @@ function vReport(){
   <label class="fl" for="rph">Prix pour 1 heure (${esc(sym)})</label><input class="in" id="rph" type="text" inputmode="decimal" autocomplete="off" step="0.1" min="0" max="99" placeholder="ex. 2,50">
   <label class="fl" for="rday">Prix pour 24 h (${esc(sym)}), facultatif</label><input class="in" id="rday" type="text" inputmode="decimal" autocomplete="off" step="0.5" min="0" max="499" placeholder="ex. 20">
   </div>
-  <button class="cta" type="submit" style="width:100%;border:0">${I('check')}Envoyer</button>
+  <button class="cta" type="submit" style="width:100%;border:0">${IO('check')}Envoyer</button>
  </form>
  <p class="src">${REMOTE?'Ton signalement est partagé avec toute la communauté.':'Mode démo : ton signalement est enregistré sur ce téléphone. Il sera partagé avec tous dès que le serveur Placio sera branché.'}</p>`;
 }
@@ -1081,6 +1220,7 @@ function vPublish(){
   <p class="mut" id="paddrok" style="margin-top:4px">${f.lat?'Position trouvée ✓':'La position est cherchée à partir de l’adresse.'}</p>
   <div class="g3"><div><label class="fl" for="pph">€ / heure</label><input class="in" id="pph" type="text" inputmode="decimal" autocomplete="off" step="0.1" min="0" value="${f.price_hour??''}"></div><div><label class="fl" for="ppd">€ / jour</label><input class="in" id="ppd" type="text" inputmode="decimal" autocomplete="off" step="0.5" min="0" value="${f.price_day??''}"></div><div><label class="fl" for="ppm">€ / mois</label><input class="in" id="ppm" type="text" inputmode="decimal" autocomplete="off" step="1" min="0" value="${f.price_month??''}"></div></div>
   <label class="fl" for="pdesc">Description</label><textarea class="in" id="pdesc" rows="3" maxlength="1000" placeholder="Accès, hauteur, sécurité, disponibilités…">${esc(f.description||'')}</textarea>
+  ${verifBlock(f)}
   <div class="g2"><div><label class="fl" for="ptel">Téléphone</label><input class="in" id="ptel" type="tel" inputmode="tel" value="${esc(f.contact_phone||'')}"></div><div><label class="fl" for="pmail">E-mail</label><input class="in" id="pmail" type="email" value="${esc(f.contact_email||'')}"></div></div>
   <label class="fl">Mise en avant (ton annonce en tête et en jaune sur la carte)</label>
   <div class="plans">${BOOSTS.map(([d,l,p])=>`<button type="button" data-a="pb" data-v="${d}" class="${f.boost===d?'on':''}"><b>${l}</b><small>${p?money(p):'—'}</small></button>`).join('')}</div>
@@ -1088,19 +1228,38 @@ function vPublish(){
   ${bo[2]?`<div class="sum"><span>Mise en avant ${bo[1]}</span><b>${money(bo[2])}</b></div>`:''}
   <div class="sum tot"><span>Total TTC</span><b>${money(Math.round(total*100)/100)}</b></div>
   <label class="chk"><input type="checkbox" id="pcgu" required> J’accepte les conditions de publication et je certifie avoir le droit de louer cet emplacement.</label>
-  <button class="cta" type="submit" style="width:100%;border:0">${I('check')}Payer et publier · ${money(Math.round(total*100)/100)}</button>
+  <button class="cta" type="submit" style="width:100%;border:0">${IO('check')}Payer et publier · ${money(Math.round(total*100)/100)}</button>
  </form>
  <p class="src">${payLink(f.owner,f.boost)?'Paiement sécurisé par Stripe. Ton annonce est en ligne dès la validation du paiement.':'Mode démo : le paiement n’est pas encore branché. Ton annonce sera visible sur ce téléphone pour tester.'}</p>`;
 }
 const payLink=(o,b)=>CFG.pay?.[`${o}_${b}`]||'';
+const PROOFS={part:[['foncier','Taxe foncière ou acte de propriété'],['bail','Bail + accord écrit du propriétaire pour sous-louer'],['copro','Attestation du syndic / règlement de copropriété (lot)']],pro:[['kbis','Kbis + titre de propriété ou contrat d’exploitation'],['foncier','Taxe foncière ou acte de propriété'],['bail','Bail commercial autorisant la sous-location']]};
+function verifBlock(f){
+ const pf=S.pubFiles||{};const opts=PROOFS[f.owner]||PROOFS.part;
+ return `<div class="verif"><h5>${I('shield')}Vérification du propriétaire</h5>
+  <p>Obligatoire pour publier. On contrôle que l’emplacement t’appartient (ou que tu as le droit de le louer) : ton annonce reçoit alors le badge « Propriétaire vérifié ». Tes documents ne sont jamais affichés.</p>
+  <label class="fl" for="pptype">Justificatif</label><select class="in" id="pptype">${opts.map(([k,l])=>`<option value="${k}" ${f.proof_type===k?'selected':''}>${l}</option>`).join('')}</select>
+  <label class="file${pf.proof?' ok':''}" style="margin-top:8px"><input type="file" id="pproof" accept="image/*,application/pdf">${I(pf.proof?'check':'doc')}<span>${pf.proof?esc(pf.proof.name):'Ajouter le justificatif (photo ou PDF)'}</span></label>
+  <label class="file${pf.id?' ok':''}" style="margin-top:8px"><input type="file" id="pidoc" accept="image/*,application/pdf">${I(pf.id?'check':'shield')}<span>${pf.id?esc(pf.id.name):'Ajouter ta pièce d’identité'}</span></label>
+  <label class="fl" for="pholder">Nom inscrit sur le justificatif${f.owner==='pro'?' (ou raison sociale)':''}</label><input class="in" id="pholder" maxlength="120" required value="${esc(f.holder||'')}">
+ </div>`;
+}
+async function upload(path,file){
+ const res=await fetchT(`${CFG.supabaseUrl}/storage/v1/object/proofs/${path}`,{method:'POST',headers:sbH({'Content-Type':file.type||'application/octet-stream','x-upsert':'false'}),body:file},60000);
+ if(!res.ok)throw new Error(await res.text());return path;
+}
+const verTxt=a=>isVerified(a)?VB:a.verification==='pending'?'<span class="mini" style="background:color-mix(in srgb,var(--amber) 20%,transparent)">Vérification en cours (48 h)</span>':a.verification==='rejected'?'<span class="mini r">Justificatif refusé</span>':'';
 function vMine(){
- const mine=LS.get('myads',[]);
- return `<div class="dh"><button class="ib" data-a="home" aria-label="Retour">${I('back')}</button><div><h2>Mes annonces</h2><p class="mut">${mine.length} annonce${mine.length>1?'s':''}</p></div></div>
- ${mine.length?`<ul class="list">${mine.map(a=>`<li class="mine"><div class="rm"><b>${esc(a.title)}</b><small>${esc(ADKIND[a.kind])} · ${esc(adPrice(a))} · ${a.status==='active'?'en ligne':a.status==='pending'?'en attente de paiement':esc(a.status)}${boosted(a)?' · mise en avant jusqu’au '+new Date(a.boost_until).toLocaleDateString('fr-FR'):''}</small></div><div class="plans sm">${BOOSTS.slice(1).map(([d,l,p])=>`<button data-a="boost" data-id="${esc(a.id)}" data-v="${d}"><b>${l}</b><small>${money(p)}</small></button>`).join('')}</div><button class="btn2" data-a="delad" data-id="${esc(a.id)}">Supprimer</button></li>`).join('')}</ul>`:'<div class="empty"><p>Aucune annonce pour l’instant.</p></div>'}
+ const mine=LS.get('myads',[]);const bks=LS.get('bookings',[]);
+ return `<div class="dh"><button class="ib" data-a="home" aria-label="Retour">${I('back')}</button><div><h2>Mon espace</h2><p class="mut">${bks.length} réservation${bks.length>1?'s':''} · ${mine.length} annonce${mine.length>1?'s':''}</p></div></div>
+ <h4 style="margin-top:4px">Mes réservations</h4>
+ ${bks.length?`<ul class="list">${bks.map(k=>`<li class="mine"><div class="rm"><b>${esc(k.title)}</b><small>${new Date(k.start).toLocaleString('fr-FR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${bkLbl(k.h)} · ${esc(money(k.total,k.cur))} · ${k.status==='confirmed'?'confirmée':'demande envoyée'}</small></div><div class="alt"><a class="btn2" href="${goUrl({lat:k.lat,lon:k.lon})}" target="_blank" rel="noopener">${I('nav')}Y aller</a><button class="btn2" data-a="cancelbk" data-id="${esc(k.id)}">Annuler</button></div></li>`).join('')}</ul>`:`<p class="mut">Aucune réservation. <button data-a="book" style="color:var(--brand);font-weight:700">Réserver une place</button></p>`}
+ <h4>Mes annonces</h4>
+ ${mine.length?`<ul class="list">${mine.map(a=>`<li class="mine"><div class="rm"><b>${esc(a.title)}</b><small>${esc(ADKIND[a.kind])} · ${esc(adPrice(a))} · ${a.status==='active'?'en ligne':a.status==='pending'?'en attente de paiement':esc(a.status)}${boosted(a)?' · mise en avant jusqu’au '+new Date(a.boost_until).toLocaleDateString('fr-FR'):''}</small>${verTxt(a)}</div><div class="plans sm">${BOOSTS.slice(1).map(([d,l,p])=>`<button data-a="boost" data-id="${esc(a.id)}" data-v="${d}"><b>${l}</b><small>${money(p)}</small></button>`).join('')}</div><button class="btn2" data-a="delad" data-id="${esc(a.id)}">Supprimer</button></li>`).join('')}</ul>`:'<div class="empty"><p>Aucune annonce pour l’instant.</p></div>'}
  <button class="btn" data-a="publish" style="width:100%;margin-top:14px">${I('plus')}Nouvelle annonce</button>`;
 }
 
-function savePubForm(){const g=id=>$('#'+id)?.value?.trim();if(!S.pub||!$('#pubf'))return;Object.assign(S.pub,{title:g('ptitle'),address:g('paddr'),price_hour:g('pph')||null,price_day:g('ppd')||null,price_month:g('ppm')||null,description:g('pdesc'),contact_phone:g('ptel'),contact_email:g('pmail')})}
+function savePubForm(){const g=id=>$('#'+id)?.value?.trim();if(!S.pub||!$('#pubf'))return;Object.assign(S.pub,{proof_type:g('pptype'),holder:g('pholder'),title:g('ptitle'),address:g('paddr'),price_hour:g('pph')||null,price_day:g('ppd')||null,price_month:g('ppm')||null,description:g('pdesc'),contact_phone:g('ptel'),contact_email:g('pmail')})}
 async function sendReport(p,ph,day){
  const cur=p.pr.cur||CC_CUR[S.dest?.cc]||'EUR';
  const x={osm_id:p.id,lat:+p.lat.toFixed(6),lon:+p.lon.toFixed(6),ph:ph===''||ph==null?null:+ph,day:day===''||day==null?null:+day,cur,vehicle:V.type};
@@ -1113,27 +1272,328 @@ async function sendReport(p,ph,day){
 }
 body.addEventListener('submit',async e=>{
  e.preventDefault();
+ if(e.target.id==='rsvf'){
+  const g=x=>$('#'+x)?.value?.trim()||'';const a=S.ad,b=S.bk;
+  S.rsv={name:g('rname'),phone:g('rtel'),email:g('rmail'),plate:g('rplate'),msg:g('rmsg')};
+  if(!S.rsv.phone&&!S.rsv.email){toast('Indique un téléphone ou un e-mail');return}
+  const start=new Date(b.from);if(isNaN(start)){toast('Indique une date d’arrivée');return}
+  const k={id:uid(),listing_id:a.id,start:start.toISOString(),end:new Date(+start+b.h*36e5).toISOString(),hours:b.h,total:adTotal(a,b.h),cur:a.cur||'EUR',name:S.rsv.name,phone:S.rsv.phone||null,email:S.rsv.email||null,plate:S.rsv.plate||null,message:S.rsv.msg||null,status:'requested',example:!!a.example};
+  const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
+  try{await DB.addBooking(k)}catch{btn.disabled=false;toast('Envoi impossible, réessaie');return}
+  LS.set('bookings',[{id:k.id,title:a.title,lat:+a.lat,lon:+a.lon,start:k.start,h:b.h,total:k.total,cur:k.cur,status:'requested'},...LS.get('bookings',[])].slice(0,30));
+  S.booked={...k,h:b.h,msg:S.rsv.msg,ad:a};S.view='booked';render();toast('Demande de réservation enregistrée');return}
  if(e.target.id==='repf'){const p=S.sel;if(S.repFree)return sendReport(p,0,null);return sendReport(p,$('#rph').value.replace(',','.'),$('#rday').value.replace(',','.'))}
  if(e.target.id==='pubf'){
   savePubForm();const f=S.pub;
   if(!f.price_hour&&!f.price_day&&!f.price_month){toast('Indique au moins un prix');return}
   if(!f.contact_phone&&!f.contact_email){toast('Indique un téléphone ou un e-mail');return}
+  const pf=S.pubFiles||{};
+  if(!pf.proof||!pf.id){toast('Ajoute ton justificatif et ta pièce d’identité');return}
+  if(!f.holder){toast('Indique le nom inscrit sur le justificatif');return}
   const btn=e.target.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Recherche de l’adresse…';
   let pos=null;try{pos=(await geocode(f.address))[0]}catch{}
   if(!pos){btn.disabled=false;render();toast('Adresse introuvable, précise-la');return}
   const days=PLANS[f.owner].days;
-  const ad={id:uid(),kind:f.kind,owner_type:f.owner,title:f.title,description:f.description||null,lat:+pos.lat,lon:+pos.lon,address:f.address,price_hour:f.price_hour?+f.price_hour:null,price_day:f.price_day?+f.price_day:null,price_month:f.price_month?+f.price_month:null,cur:CC_CUR[pos.cc]||'EUR',contact_phone:f.contact_phone||null,contact_email:f.contact_email||null,plan:`${f.owner}_${f.boost}`,status:'pending'};
+  const ad={id:uid(),kind:f.kind,owner_type:f.owner,title:f.title,description:f.description||null,lat:+pos.lat,lon:+pos.lon,address:f.address,price_hour:f.price_hour?+f.price_hour:null,price_day:f.price_day?+f.price_day:null,price_month:f.price_month?+f.price_month:null,cur:CC_CUR[pos.cc]||'EUR',contact_phone:f.contact_phone||null,contact_email:f.contact_email||null,plan:`${f.owner}_${f.boost}`,status:'pending',verification:'pending'};
   const link=payLink(f.owner,f.boost);
-  if(REMOTE&&link){try{await DB.addListing(ad)}catch{btn.disabled=false;render();toast('Envoi impossible, réessaie');return}
+  if(REMOTE&&link){try{await DB.addListing(ad);btn.textContent='Envoi des justificatifs…';const ext=x=>(x.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5);
+    const pp=await upload(`${ad.id}/justificatif.${ext(pf.proof)}`,pf.proof),ip=await upload(`${ad.id}/identite.${ext(pf.id)}`,pf.id);
+    await DB.addProof({listing_id:ad.id,proof_type:f.proof_type||'foncier',holder_name:f.holder,proof_path:pp,id_path:ip})}catch{btn.disabled=false;render();toast('Envoi impossible, réessaie');return}
+   S.pubFiles=null;
    LS.set('myads',[ad,...LS.get('myads',[])]);location.href=link+(link.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(ad.id)+(ad.contact_email?'&prefilled_email='+encodeURIComponent(ad.contact_email):'');return}
   Object.assign(ad,{status:'active',demo:true,expires_at:new Date(Date.now()+days*864e5).toISOString(),boost_until:f.boost?new Date(Date.now()+f.boost*864e5).toISOString():null});
-  LS.set('myads',[ad,...LS.get('myads',[])]);S.pub=null;
+  LS.set('myads',[ad,...LS.get('myads',[])]);S.pub=null;S.pubFiles=null;
   if(S.dest)S.ads=[ad,...S.ads];
   toast('Mode démo : annonce publiée sur ce téléphone');S.view='mine';render();drawAds();
  }
 });
 if(location.hash==='#publier')setTimeout(()=>{S.pub={kind:'place',owner:'part',boost:0};S.view='publish';render()},300);
 if(new URLSearchParams(location.search).has('paid'))setTimeout(()=>toast('Paiement reçu : ton annonce sera en ligne après validation'),1200);
+/* ================= Temps réel : places libres ================= */
+/* Flux open data publics (Opendatasoft). Les champs varient d'une ville à l'autre :
+   on repère automatiquement position, places libres, capacité, nom et état. */
+const LIVE_SRC=[
+ {n:'Nantes Métropole',b:[47.05,47.4,-1.85,-1.3],u:'https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_parkings-publics-nantes-disponibilites/records?limit=100'},
+ {n:'Nantes Métropole',b:[47.05,47.4,-1.85,-1.3],u:'https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_parcs-relais-nantes-metropole-disponibilites/records?limit=100'},
+ {n:'Métropole de Lille',b:[50.45,50.85,2.75,3.35],u:'https://data.opendatasoft.com/api/explore/v2.1/catalog/datasets/disponibilite-parkings@metropole-europeenne-de-lille/records?limit=100'},
+ {n:'Bordeaux Métropole',b:[44.7,45.05,-0.85,-0.35],u:'https://opendata.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/st_park_p/records?limit=100'},
+ {n:'Rennes Métropole',b:[47.95,48.25,-1.9,-1.5],u:'https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/export-api-parking-citedia/records?limit=100'},
+ {n:'Eurométropole de Strasbourg',b:[48.4,48.75,7.55,7.95],u:'https://data.strasbourg.eu/api/explore/v2.1/catalog/datasets/occupation-parkings-temps-reel/records?limit=100'}
+];
+const LIVEFEED={has:false,t:0,recs:[]};
+function liveRec(r,src){
+ const f={};
+ for(const k in r){const v=r[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&!('lat' in v)&&!('coordinates' in v)&&!('geometry' in v))for(const k2 in v)f[k+'.'+k2]=v[k2];else f[k]=v}
+ let lat=null,lon=null;
+ for(const k in f){const v=f[k];if(!v||typeof v!=='object')continue;
+  const g=v.geometry||v;
+  if('lat' in v&&'lon' in v){lat=+v.lat;lon=+v.lon;break}
+  if(Array.isArray(g.coordinates)&&typeof g.coordinates[0]==='number'){lon=+g.coordinates[0];lat=+g.coordinates[1];break}
+  if(Array.isArray(v)&&v.length===2&&typeof v[0]==='number'&&/geo|point|coord|loc|pos/i.test(k)){lat=+v[0];lon=+v[1];break}}
+ if(lat==null){const g=re=>{for(const x in f)if(re.test(x.split('.').pop())&&!isNaN(parseFloat(f[x])))return parseFloat(f[x]);return null};lat=g(/^(lat|latitude|ylat|y)$/i);lon=g(/^(lon|lng|long|longitude|xlong|x)$/i)}
+ if(lat!=null&&(Math.abs(lat)>90||lat===0))lat=lon=null;
+ const nums=Object.entries(f).filter(([k,v])=>v!==null&&v!==''&&typeof v!=='boolean'&&typeof v!=='object'&&!isNaN(+v)&&!/(lat|lon|^x$|^y$|_id$|^id|code|seuil|complet|min|tarif|prix|hauteur|niv|insee|post|statut|status|etat|horodat|date|pourcent|percent|taux)/i.test(k));
+ const FREE=/(disponib|libre|free|available|dispo|vacant)/i;
+ const fe=nums.find(([k])=>FREE.test(k));
+ const te=nums.find(([k])=>!FREE.test(k)&&/(total|max|capacit|nb_places|exploitation|places)/i.test(k));
+ if(!fe)return null;
+ let free=Math.max(0,Math.round(+fe[1])),total=te?Math.round(+te[1]):null;
+ if(total!=null&&(total<=0||free>total*1.5))total=null;
+ const name=(Object.entries(f).find(([k,v])=>typeof v==='string'&&/(^|[._])(nom|name|libelle|label|grp_nom|nom_parking)/i.test(k))||Object.entries(f).find(([k,v])=>typeof v==='string'&&/^key$/i.test(k))||[])[1]||'';
+ const st=Object.entries(f).filter(([k,v])=>typeof v==='string'&&/(etat|status|statut)/i.test(k)).map(x=>x[1]).join(' ');
+ const closed=/ferm|closed|close|hors|indispo|panne/i.test(st)&&!/ouvert|open/i.test(st);
+ const ts=Object.entries(f).filter(([k,v])=>typeof v==='string'&&/(horodat|date|time|maj|update)/i.test(k)).map(x=>Date.parse(x[1])).filter(x=>x>0).sort().pop()||null;
+ return{lat,lon,name:String(name).slice(0,80),free:closed?0:free,total,closed,ts,src};
+}
+let liveTok=0;
+async function fetchLive(d){
+ const tok=++liveTok;const srcs=LIVE_SRC.filter(s=>d.lat>=s.b[0]&&d.lat<=s.b[1]&&d.lon>=s.b[2]&&d.lon<=s.b[3]);
+ if(!srcs.length){LIVEFEED.has=false;LIVEFEED.recs=[];return}
+ const res=await Promise.allSettled(srcs.map(s=>fetchT(s.u,{},8000).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>(j.results||j.records?.map(x=>x.record?.fields||x.fields)||[]).map(x=>liveRec(x,s.n)).filter(Boolean))));
+ if(tok!==liveTok)return;
+ const recs=res.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);
+ if(recs.length||!LIVEFEED.has){LIVEFEED.recs=recs;LIVEFEED.has=recs.length>0}
+ if(recs.length)LIVEFEED.t=Date.now();
+}
+function applyLive(){
+ if(!S.dest)return;
+ S.raw=S.raw.filter(p=>!p.id.startsWith('l'));
+ for(const p of S.raw)p.live=null;
+ for(const r of LIVEFEED.recs){
+  const words=norm(r.name);let best=null,bs=1e9;
+  for(const p of S.raw){
+   const same=words.length&&norm(p.name).some(w=>words.includes(w));
+   if(r.lat!=null){const dd=hav([r.lat,r.lon],[p.lat,p.lon]);const sc=same&&dd<350?dd-1000:dd<160?dd:1e9;if(sc<bs){bs=sc;best=p}}
+   else if(same){const sc=-norm(p.name).filter(w=>words.includes(w)).length*1000+p.dist;if(sc<bs){bs=sc;best=p}}
+  }
+  const live={free:r.free,total:r.total,closed:r.closed,src:r.src,t:r.ts||LIVEFEED.t};
+  if(best){best.live=live;if(!best.cap&&r.total)best.cap=r.total;continue}
+  if(r.lat!=null&&hav([r.lat,r.lon],[S.dest.lat,S.dest.lon])<=S.radius){
+   const p=parse({type:'l',id:Math.round(r.lat*1e5)+'_'+Math.round(r.lon*1e5),lat:r.lat,lon:r.lon,tags:{amenity:'parking',parking:'multi-storey',name:r.name||'Parking',fee:'yes',capacity:r.total?String(r.total):undefined}});
+   if(p){p.live=live;S.raw.push(p)}
+  }
+ }
+}
+const liveBonus=p=>!p.live?0:p.live.closed?-.5:p.live.free===0?-.4:Math.min(.14,(p.live.total?p.live.free/p.live.total:.5)*.16+(p.live.free>=10?.04:0));
+const liveTag=p=>p.live?`<span class="free${p.live.free===0?' full':''}">${p.live.closed?'Fermé':p.live.free===0?'Complet':p.live.free+' libre'+(p.live.free>1?'s':'')}</span>`:'';
+function liveAgo(){const t=Math.max(LIVEFEED.has?LIVEFEED.t:0,S.liveT||0);if(!t)return 'connexion…';const s=Math.round((Date.now()-t)/1000);return s<5?'à l’instant':s<60?`il y a ${s} s`:`il y a ${Math.round(s/60)} min`}
+async function refreshLive(){
+ if(!S.dest||document.visibilityState!=='visible')return;
+ await fetchLive(S.dest);if(!S.dest)return;
+ if(S.live)S.liveT=Date.now();
+ applyLive();rank();
+ if(S.view==='results'||S.view==='detail'){const y=body.scrollTop;render();body.scrollTop=y;if(S.kind!=='ev')drawParks()}
+}
+setInterval(()=>{const el=$('#liveago');if(el)el.textContent=liveAgo()},5000);
+setInterval(()=>{if(S.dest&&(S.live||LIVEFEED.has))refreshLive()},30000);
+setInterval(()=>{if(S.live&&S.dest&&!S.busy&&document.visibilityState==='visible')findParks({silent:true,fresh:true})},180000);
+function startLive(kind){
+ if(!S.me){locate(true);toast('Active la localisation, puis réessaie');S.pendingLive=kind;return}
+ if(!S.live){S.radSave=S.radius}
+ S.live=true;S.radius=1000;S.kind=kind||'parks';
+ pickDest({name:'Autour de moi',sub:'Ta position, en direct',lat:S.me[0],lon:S.me[1],cc:revCC},{noRecent:true,live:true});
+}
+function stopLive(){if(S.live&&S.radSave)S.radius=S.radSave;S.live=false;S.radSave=null}
+function followMe(){
+ if(!S.live||!S.dest||!S.me||S.busy)return;
+ if(hav(S.me,[S.dest.lat,S.dest.lon])<200)return;
+ S.dest.lat=S.me[0];S.dest.lon=S.me[1];
+ setGeo('garo-radius',circle(S.dest.lat,S.dest.lon,S.radius),'Polygon');
+ findParks({silent:true});
+}
+
+/* ================= Bornes de recharge situées dans un parking ================= */
+const EVIMP={1:'Parking public',2:'Parking privé ouvert au public',3:'Parking réservé aux clients'};
+const SOCK=[[1,'Prise domestique'],[2,'Type 2'],[4,'Combo CCS'],[8,'CHAdeMO'],[16,'Autre']];
+let IRVE_IDX=null;const IRVE_T=new Map();
+async function irveNear(d,R){
+ if(!IRVE_IDX){try{const r=await fetch('data/irve/index.json',{cache:'no-cache'});IRVE_IDX=r.ok?await r.json():{tiles:[]}}catch{IRVE_IDX={tiles:[]}}}
+ const dl=R/111000,dn=R/(111000*Math.cos(d.lat*Math.PI/180));const want=new Set();
+ for(const a of[d.lat-dl,d.lat+dl])for(const o of[d.lon-dn,d.lon+dn])want.add(Math.floor(a)+'_'+Math.floor(o));
+ const out=[];
+ for(const k of want){if(!IRVE_IDX.tiles.includes(k))continue;
+  if(!IRVE_T.has(k)){try{const r=await fetch(`data/irve/${k}.json`);IRVE_T.set(k,r.ok?await r.json():[])}catch{IRVE_T.set(k,[])}}
+  for(const x of IRVE_T.get(k))if(hav([x[0],x[1]],[d.lat,d.lon])<=R)out.push(x)}
+ return out;
+}
+function evPrice(txt){
+ const s=String(txt||'').toLowerCase().replace(/(\d),(\d)/g,'$1.$2');
+ const k=s.match(/(\d+(?:\.\d+)?)\s*(?:€|eur|euros?)?\s*(?:ttc\s*)?(?:\/|par|per|le)\s*kwh/)||s.match(/kwh\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(?:€|eur)/);
+ const m=s.match(/(\d+(?:\.\d+)?)\s*(?:€|eur|euros?)\s*(?:ttc\s*)?(?:\/|par|per|la)\s*(?:min|minute)/);
+ const h=s.match(/(\d+(?:\.\d+)?)\s*(?:€|eur|euros?)\s*(?:ttc\s*)?(?:\/|par|per|l')\s*(?:h\b|heure)/);
+ const kwh=k?+k[1]:null;
+ return{kwh:kwh!=null&&kwh<3?kwh:null,min:m?+m[1]:null,hour:h?+h[1]:null};
+}
+function evFromIRVE(x){
+ const[lat,lon,nom,op,imp,n,kw,pr,gr,tarif,acc,hor,pmr,on,off,libres,ts,adr]=x;
+ return{id:'i'+lat+'_'+lon,lat,lon,name:nom||op||'Borne de recharge',op,imp,n,kw,sock:SOCK.filter(s=>pr&s[0]).map(s=>s[1]),free:!!gr,tarif,acc,hours:hor,pmr,on,off,libres,ts,addr:adr,src:'irve',...evPrice(tarif)};
+}
+function evFromOSM(e){
+ const t=e.tags||{};
+ const kws=Object.entries(t).filter(([k])=>/output$/.test(k)).map(([,v])=>parseFloat(String(v).replace(',','.'))*(/mw/i.test(v)?1000:/kw/i.test(v)||parseFloat(v)<1000?1:.001)).filter(v=>v>0&&v<1000);
+ const sock=[];if(t['socket:type2']||t['socket:type2_cable'])sock.push('Type 2');if(t['socket:type2_combo'])sock.push('Combo CCS');if(t['socket:chademo'])sock.push('CHAdeMO');if(t['socket:schuko']||t['socket:typee'])sock.push('Prise domestique');if(t['socket:tesla_supercharger'])sock.push('Tesla');
+ const fee=(t.fee||'').toLowerCase();
+ return{id:'o'+e.type[0]+e.id,lat:e.lat,lon:e.lon,name:t.name||t.brand||t.operator||t.network||'Borne de recharge',op:t.operator||t.network||t.brand||'',imp:t.access==='customers'?3:null,n:parseInt(t.capacity)||null,kw:kws.length?Math.max(...kws):null,sock,free:fee==='no',tarif:t.charge||'',acc:['private','customers','permit'].includes(t.access)?1:0,hours:t.opening_hours||'',pmr:'',on:null,off:null,libres:null,ts:null,addr:[[t['addr:housenumber'],t['addr:street']].filter(Boolean).join(' '),t['addr:city']].filter(Boolean).join(', '),src:'osm',...evPrice(t.charge)};
+}
+/* Secours si Overpass est saturé : Nominatim, en ne gardant que les bornes dans ou contre un parking */
+async function nominatimEV(d,R){
+ const dl=R/111000,dn=R/(111000*Math.cos(d.lat*Math.PI/180));
+ const r=await fetchT(`https://nominatim.openstreetmap.org/search?q=charging%20station&format=jsonv2&limit=50&bounded=1&extratags=1&viewbox=${d.lon-dn},${d.lat+dl},${d.lon+dn},${d.lat-dl}`,{},12000);
+ if(!r.ok)throw new Error(r.status);const j=await r.json();
+ const lots=S.raw.filter(p=>!['street_side','lane'].includes(p.t.parking)&&!p.id.startsWith('l'));
+ return{elements:j.filter(x=>x.type==='charging_station').map(x=>({type:x.osm_type||'node',id:x.osm_id,lat:+x.lat,lon:+x.lon,tags:{amenity:'charging_station',...(x.extratags||{}),...(x.name?{name:x.name}:{})}})).filter(e=>e.tags.parking||/parking|underground/.test(e.tags.location||'')||lots.some(p=>hav([p.lat,p.lon],[e.lat,e.lon])<(p.kind==='Parking'?60:90)))};
+}
+let evTok=0;
+async function findEV(){
+ const d=S.dest;if(!d)return;const tok=++evTok;const R=S.radius;
+ S.evs=null;if(S.view==='results'&&S.kind==='ev')render();
+ const A=`(around:${R},${d.lat.toFixed(5)},${d.lon.toFixed(5)})`;
+ const ql=`[out:json][timeout:30];nwr["amenity"="parking"]${A}->.p;.p map_to_area->.pa;(nwr["amenity"="charging_station"](area.pa);nwr["amenity"="charging_station"](around.p:30);nwr["amenity"="charging_station"]["parking"]${A};nwr["amenity"="charging_station"]["location"~"underground|parking"]${A};);out center tags qt;`;
+ const [fr,os]=await Promise.allSettled([irveNear(d,R),overpass(ql).catch(()=>nominatimEV(d,R))]);
+ if(tok!==evTok||S.dest!==d)return;
+ const list=(fr.value||[]).map(evFromIRVE);
+ const osm=(os.value?.elements||[]).map(e=>({...e,lat:e.lat??e.center?.lat,lon:e.lon??e.center?.lon})).filter(e=>e.lat!=null).map(evFromOSM);
+ for(const o of osm){const twin=list.find(x=>hav([x.lat,x.lon],[o.lat,o.lon])<45);if(twin){twin.kw=twin.kw||o.kw;if(!twin.sock.length)twin.sock=o.sock;twin.hours=twin.hours||o.hours;continue}list.push(o)}
+ /* parkings OSM qui déclarent des places de recharge sans borne cartographiée */
+ for(const p of S.raw)if(p.ev&&!p.priv&&!list.some(x=>hav([x.lat,x.lon],[p.lat,p.lon])<80))list.push({id:'p'+p.id,lat:p.lat,lon:p.lon,name:'Recharge · '+p.name,op:p.t.operator||'',imp:p.cust?3:1,n:p.ev===true?null:p.ev,kw:null,sock:[],free:false,tarif:'',acc:0,hours:p.t.opening_hours||'',pmr:'',on:null,off:null,libres:null,ts:null,addr:p.addr,src:'parking',kwh:null,min:null,hour:null,park:p.name});
+ for(const e of list){e.dist=hav([e.lat,e.lon],[d.lat,d.lon]);e.walk=Math.max(1,Math.round(e.dist*1.3/78));
+  if(!e.park){const pk=S.raw.filter(p=>!p.id.startsWith('l')).map(p=>[p,hav([p.lat,p.lon],[e.lat,e.lon])]).filter(x=>x[1]<90).sort((a,b)=>a[1]-b[1])[0];e.park=pk?pk[0].name:EVIMP[e.imp]||'Dans un parking'}
+  e.dead=e.on===0&&e.off>0;
+  e.recent=e.ts&&Date.now()-Date.parse(e.ts)<3*36e5;
+ }
+ S.evs=list.filter(e=>!e.dead);S.evDead=list.length-S.evs.length;
+ rankEV();
+ if(S.kind==='ev'&&(S.view==='results'||S.view==='loading')){S.view='results';render();drawEV()}
+}
+function rankEV(){
+ if(!S.evs)return;const f=S.evf||{};
+ const l=S.evs.filter(e=>(!f.fast||e.kw>=50)&&(!f.free||e.free)&&(!f.open||!e.acc));
+ const maxK=Math.max(.1,...l.map(e=>e.kwh||0));
+ for(const e of l)e.score=.45*(1-Math.min(e.dist/S.radius,1))+.25*(e.free?1:e.kwh!=null?1-.8*e.kwh/maxK:.35)+.15*Math.min((e.kw||11)/150,1)+(e.on?.1:0)+(e.recent&&e.libres?.1:0)-(e.acc?.15:0)-(e.imp===3?.05:0);
+ const by={best:(a,b)=>b.score-a.score,near:(a,b)=>a.dist-b.dist,cheap:(a,b)=>((a.free?0:a.kwh??99)-(b.free?0:b.kwh??99))||a.dist-b.dist,power:(a,b)=>(b.kw||0)-(a.kw||0)||a.dist-b.dist};
+ S.evList=l.sort(by[S.evSort||'best']);
+}
+const evPriceStr=e=>e.free?'Gratuit':e.kwh!=null?money(e.kwh)+'/kWh':e.min!=null?money(e.min)+'/min':e.hour!=null?money(e.hour)+'/h':'Tarif ?';
+const evState=e=>e.on!=null?`<span class="free${e.on?'':' full'}">${e.recent&&e.libres!=null?`${e.libres} libre${e.libres>1?'s':''} / ${e.n}`:`${e.on}/${e.on+(e.off||0)} en service`}</span>`:'';
+function evRow(e){
+ return `<li><button class="row${S.evSel===e?' sel':''}" data-a="evsel" data-id="${esc(e.id)}"><span class="ps c-ev">${I('bolt')}</span><span class="rm"><b>${esc(e.name)}</b><small>${esc(e.park)} · ${e.walk} min à pied${e.n?` · ${e.n} point${e.n>1?'s':''}`:''}</small>${evState(e)}${e.kw>=50?'<span class="mini y">Rapide</span>':''}${e.acc?'<span class="mini">Accès limité</span>':''}</span><span class="rc"><b>${evPriceStr(e)}</b><small>${e.kw?nf.format(e.kw)+' kW max':'puissance ?'}</small></span></button></li>`;
+}
+const EVF=[['fast','≥ 50 kW','bolt'],['free','Gratuit','gift'],['open','Accès libre','globe']];
+const EVSORT=[['best','Meilleur'],['near','Plus proche'],['cheap','Moins cher'],['power','Plus puissant']];
+function vEV(){
+ if(!S.evs)return `<div class="load"><div class="radar"></div><div><h2>Recherche des bornes</h2><p class="mut">Uniquement les bornes situées dans un parking, à moins de ${fmtD(S.radius)}</p></div></div><div class="sk"></div><div class="sk"></div>`;
+ const l=S.evList||[];
+ return `<div class="chips" role="group" aria-label="Filtres bornes" style="margin-top:0">${EVF.map(([k,lb,ic])=>`<button class="chip${S.evf?.[k]?' on':''}" data-a="evf" data-k="${k}" aria-pressed="${!!S.evf?.[k]}">${I(ic)}${lb}</button>`).join('')}</div>
+ <div class="tabs" role="tablist">${EVSORT.map(([k,lb])=>`<button role="tab" data-a="evsort" data-v="${k}" class="${(S.evSort||'best')===k?'on':''}" aria-selected="${(S.evSort||'best')===k}">${lb}</button>`).join('')}</div>
+ ${l.length?`<ul class="list">${l.map(evRow).join('')}</ul>`:`<div class="empty"><h2>Aucune borne en parking</h2><p>Aucune borne de recharge située dans un parking à moins de ${fmtD(S.radius)}${S.evDead?` (${S.evDead} hors service exclue${S.evDead>1?'s':''})`:''}.</p>${S.radius<2000?'<button class="btn" data-a="widen">Élargir à 2 km</button>':''}</div>`}
+ <p class="src">Seules les bornes installées dans un parking sont affichées (pas celles en voirie). Europe : OpenStreetMap. France : base nationale IRVE, avec l’état des points de charge${S.evDead?` · ${S.evDead} station${S.evDead>1?'s':''} entièrement hors service masquée${S.evDead>1?'s':''}`:''}.</p>`;
+}
+function vEVDetail(){
+ const e=S.evSel;
+ const facts=[['Emplacement',e.park],['Type de parking',EVIMP[e.imp]],['Opérateur',e.op],['Points de charge',e.n],['Prises',e.sock.join(', ')],['Puissance max',e.kw&&nf.format(e.kw)+' kW'],['Tarif',e.free?'Gratuit':e.tarif||'Non communiqué',1],['Accès',e.acc?'Limité (badge, clients ou abonnés)':'Libre'],['Horaires',e.hours&&(e.hours==='24/7'?'24h/24, 7j/7':e.hours),1],['Accessibilité PMR',e.pmr],['État',e.on!=null?`${e.on} point${e.on>1?'s':''} en service${e.off?`, ${e.off} hors service`:''}${e.recent&&e.libres!=null?`, ${e.libres} libre${e.libres>1?'s':''}`:''}${e.ts?` (relevé du ${new Date(e.ts).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})})`:''}`:null,1],['Adresse',e.addr,1]].filter(f=>f[1]!=null&&f[1]!=='');
+ return `<div class="dh"><button class="ib" data-a="evback" aria-label="Retour">${I('back')}</button><div><h2>${esc(e.name)}</h2><p class="mut">${esc(e.park)}</p></div></div>
+ <div class="kpis"><div class="k hl c-ev"><small>Prix</small><b>${evPriceStr(e)}</b></div><div class="k"><small>Puissance</small><b>${e.kw?nf.format(e.kw)+' kW':'?'}</b></div><div class="k"><small>À pied</small><b>${e.walk} min</b></div></div>
+ ${e.sock.length?`<div class="sock">${e.sock.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+ <a class="cta" href="${goUrl(e)}" target="_blank" rel="noopener">${I('nav')}Y aller avec ${navName()}</a>
+ <div class="alt">${otherNav(e)}</div>
+ <dl class="facts">${facts.map(([k,v,w])=>`<div class="${w?'w':''}"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+ <p class="src">${e.src==='irve'?'Source : base nationale IRVE (data.gouv.fr).':e.src==='parking'?'Places de recharge déclarées par le parking sur OpenStreetMap.':'Source : © OpenStreetMap.'} Vérifie le tarif sur la borne ou l’appli de l’opérateur.</p>`;
+}
+function drawEV(){
+ lay.ev.clearLayers();if(S.kind!=='ev'||!S.evList)return;
+ S.evList.slice(0,80).forEach((e,i)=>{const s=S.evSel===e;const lbl=e.free?'Gratuit':e.kwh!=null?money(e.kwh)+'/kWh':e.kw?nf.format(e.kw)+' kW':'';
+  lay.ev.add(i<14||s?mark([e.lat,e.lon],`pin c-ev ev${s?' sel':''}`,I('bolt')+esc(lbl),{z:s?30:12,title:e.name,click:()=>selEV(e)}):mark([e.lat,e.lon],'dot c-ev',I('bolt'),{z:5,title:e.name,click:()=>selEV(e)}))});
+}
+function selEV(e){S.evSel=e;S.view='evd';render();drawEV();snap('mid');route(e);fitPts([[e.lat,e.lon],[S.dest.lat,S.dest.lon]],17.2,{pitch:45})}
+function setKind(k){
+ S.kind=k;
+ if(k==='ev'){lay.parks.clearLayers();lay.ads.clearLayers();if(!S.evs||S.evFor!==S.dest){S.evFor=S.dest;findEV()}else drawEV()}
+ else{lay.ev.clearLayers();drawParks();drawAds()}
+}
+
+/* ================= Réserver sa place ================= */
+const BKDUR=[[1,'1 h'],[3,'3 h'],[24,'Journée'],[168,'Semaine'],[720,'Mois']];
+function adTotal(a,h){
+ const ph=+a.price_hour||null,pd=+a.price_day||null,pm=+a.price_month||null;const o=[];
+ if(ph)o.push(ph*h);
+ if(pd){const d=Math.floor(h/24),r=h-d*24;o.push(d*pd+(r?Math.min(pd,ph?ph*r:pd):0))}
+ if(pm){const m=Math.floor(h/720),r=h-m*720;const rest=r?Math.min(pm,pd?Math.ceil(r/24)*pd:ph?ph*r:pm):0;o.push(m*pm+rest)}
+ return o.length?Math.round(Math.min(...o)*100)/100:null;
+}
+const bkLbl=h=>(BKDUR.find(x=>x[0]===h)||[0,h+' h'])[1].replace('Journée','la journée').replace('Semaine','la semaine').replace('Mois','le mois');
+const isVerified=a=>a.verified===true||a.verification==='verified';
+/* Exemples affichés uniquement en mode démo (aucun serveur branché), clairement marqués */
+function demoAds(d){
+ const seed=Math.abs(Math.round(d.lat*1e4)*31+Math.round(d.lon*1e4));const rnd=i=>((seed*(i+7)*9301+49297)%233280)/233280;
+ const K=[['box','Box fermé sécurisé','part',null,9,110,true],['place','Place en sous-sol','part',1.5,8,75,true],['place','Place résidence, accès badge','pro',2,12,95,true],['box','Box double, idéal SUV','pro',null,14,160,false],['moto','Place moto couverte','part',.8,4,35,true],['place','Place extérieure','part',1,6,50,false]];
+ return K.map((k,i)=>{const a=rnd(i)*2*Math.PI,r=150+rnd(i+3)*1100;return{id:'ex-'+seed+'-'+i,example:true,demo:true,kind:k[0],title:k[1],owner_type:k[2],price_hour:k[3],price_day:k[4],price_month:k[5],verified:k[6],verification:k[6]?'verified':'none',cur:'EUR',lat:d.lat+r*Math.sin(a)/110540,lon:d.lon+r*Math.cos(a)/(111320*Math.cos(d.lat*Math.PI/180)),description:'Annonce d’exemple (mode démo) pour montrer le fonctionnement de la réservation.',contact_email:'exemple@placio.app',status:'active'}});
+}
+function initBk(){
+ const now=new Date(Date.now()+15*6e4);now.setMinutes(Math.ceil(now.getMinutes()/15)*15,0,0);
+ S.bk=S.bk||{dest:S.dest&&!S.live?{...S.dest}:null,from:new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,16),h:3,kind:'all',ver:false,ads:null};
+}
+function openBook(){
+ initBk();S.view='book';render();snap('full');if(S.bk.dest&&!S.bk.ads)loadBook();
+}
+async function loadBook(){
+ const d=S.bk.dest;if(!d)return;S.bk.ads=null;render();
+ lay.dest.clearLayers();lay.parks.clearLayers();lay.ev.clearLayers();lay.dest.add(mark([d.lat,d.lon],'dest','',{z:20}));
+ setGeo('garo-radius',circle(d.lat,d.lon,2000),'Polygon');fly(d.lat,d.lon,14.5,{pitch:0,bearing:0});
+ let ads=[];try{ads=await DB.listings(d,3000)}catch{}
+ if(!REMOTE)ads=[...ads,...demoAds(d)];
+ if(S.bk.dest!==d)return;
+ S.bk.ads=ads.map(a=>({...a,dist:hav([+a.lat,+a.lon],[d.lat,d.lon])})).filter(a=>a.dist<=3000);
+ if(S.view==='book'){render();drawBookPins()}
+}
+function bookList(){
+ const b=S.bk;if(!b.ads)return[];
+ return b.ads.filter(a=>(b.kind==='all'?V.type==='moto'||a.kind!=='moto':a.kind===b.kind)&&(!b.ver||isVerified(a))).map(a=>({...a,tot:adTotal(a,b.h)})).filter(a=>a.tot!=null).sort((x,y)=>x.tot*(x.cur&&x.cur!=='EUR'?TO_EUR[x.cur]||1:1)-y.tot*(y.cur&&y.cur!=='EUR'?TO_EUR[y.cur]||1:1)||isVerified(y)-isVerified(x)||x.dist-y.dist);
+}
+function drawBookPins(){
+ lay.ads.clearLayers();const l=bookList();
+ l.forEach((a,i)=>lay.ads.add(mark([+a.lat,+a.lon],`pin ad${i===0?' boost':''}`,`${i===0?I('star'):isVerified(a)?I('check'):''}${esc(money(a.tot,a.cur||'EUR'))}`,{z:i===0?28:12,title:a.title,click:()=>{S.adFrom='book';openAd(a.id)}})));
+ const pts=[[S.bk.dest.lat,S.bk.dest.lon],...l.slice(0,8).map(a=>[+a.lat,+a.lon])];if(pts.length>1)fitPts(pts,16);
+}
+function bkRow(a,i){
+ return `<li><button class="row" data-a="bkad" data-id="${esc(a.id)}"><span class="ps c-ad">${a.kind==='box'?I('lock'):a.kind==='moto'?I('moto'):'P'}</span><span class="rm"><b>${esc(a.title)}</b><small>${esc(ADKIND[a.kind]||'Annonce')} · ${a.owner_type==='pro'?'Pro':'Particulier'} · ${Math.max(1,Math.round(a.dist*1.3/78))} min à pied</small>${i===0?'<span class="mini y">Meilleur prix</span>':''}${isVerified(a)?VB:''}${a.example?'<span class="mini">Exemple</span>':''}</span><span class="rc"><b>${esc(money(a.tot,a.cur||'EUR'))}</b><small>pour ${bkLbl(S.bk.h)}</small></span></button></li>`;
+}
+function vBook(){
+ const b=S.bk;const l=bookList();
+ return `<div class="dh"><button class="ib" data-a="bkhome" aria-label="Retour">${I('back')}</button><div><h2>Réserver ma place</h2><p class="mut">Box et places de particuliers et de pros, au meilleur prix</p></div></div>
+ <div class="bk">
+  <div class="bkres"><input class="in" id="bkq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ta destination (adresse, lieu…)" value="${esc(b.dest?.name||'')}" aria-label="Destination"><ul class="sugg" id="bksg"></ul></div>
+  <div class="g2"><div><label for="bkfrom">Arrivée</label><input class="in" id="bkfrom" type="datetime-local" value="${esc(b.from)}"></div><div><label>Type</label><select class="in" id="bkkind"><option value="all">Tout</option>${Object.entries(ADKIND).map(([k,v])=>`<option value="${k}" ${b.kind===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
+  <div class="seg" role="group" aria-label="Durée">${BKDUR.map(([v,lb])=>`<button data-a="bkh" data-v="${v}" class="${b.h===v?'on':''}" aria-pressed="${b.h===v}">${lb}</button>`).join('')}</div>
+  <div class="vrow" style="border:0;padding:2px 0 0"><span style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px">${I('shield')}Propriétaires vérifiés uniquement</span><span class="sw"><input id="bkver" type="checkbox" ${b.ver?'checked':''}><span></span></span></div>
+ </div>
+ ${!b.dest?`<div class="empty"><p>Indique ta destination : on te montre les box et places à louer autour, du moins cher au plus cher.</p>${S.me?`<button class="btn" data-a="bkme">${I('near')}Autour de moi</button>`:''}</div>`
+ :!b.ads?`<div class="load" style="margin-top:14px"><div class="radar"></div><div><h2>Recherche des annonces</h2><p class="mut">Autour de ${esc(b.dest.name)}</p></div></div><div class="sk"></div><div class="sk"></div>`
+ :l.length?`${l[0]?`<div class="best" style="margin-top:14px;background:#7B3FF2"><div class="bt"><span class="tag">${I('star')}Meilleur prix</span><span>${Math.max(1,Math.round(l[0].dist*1.3/78))} min à pied</span></div><h3>${esc(l[0].title)}</h3><p class="sub">${esc(ADKIND[l[0].kind])} · ${l[0].owner_type==='pro'?'Professionnel':'Particulier'}${l[0].example?' · exemple':''}</p>${isVerified(l[0])?`<p style="position:relative;z-index:1;margin-top:6px">${VB.replace('class="vbadge"','class="vbadge" style="background:#fff"')}</p>`:''}<div class="bstats"><div><b>${esc(money(l[0].tot,l[0].cur||'EUR'))}</b><small>pour ${bkLbl(b.h)}</small></div><div><b>${fmtD(l[0].dist)}</b><small>de ta destination</small></div><div><b>${l.length}</b><small>offre${l.length>1?'s':''}</small></div></div><div class="bact"><button class="go" data-a="reserve" data-id="${esc(l[0].id)}">${IO('cal')}Réserver</button><button class="ghost" data-a="bkad" data-id="${esc(l[0].id)}">Détails</button></div></div>`:''}
+  <h4>${l.length} offre${l.length>1?'s':''} · du moins cher au plus cher</h4><ul class="list">${l.map(bkRow).join('')}</ul>`
+ :`<div class="empty"><h2>Aucune offre ici pour l’instant</h2><p>${b.ver&&b.ads.length?'Aucune annonce vérifiée ne correspond : retire le filtre.':'Aucun box ni place à louer près de cette destination.'}</p><button class="btn2" data-a="publish" style="flex:none">${I('plus')}Louer mon parking ici</button></div>`}
+ ${!REMOTE?'<p class="src">Mode démo : les annonces marquées « Exemple » servent à tester la réservation. Elles disparaîtront dès que le serveur Placio sera branché.</p>':'<p class="src">Le badge « Propriétaire vérifié » est attribué après contrôle d’un justificatif de propriété ou de location au nom de l’annonceur.</p>'}`;
+}
+function vReserve(){
+ const a=S.ad,b=S.bk;const tot=adTotal(a,b.h);const from=new Date(b.from),to=new Date(+from+b.h*36e5);const f=S.rsv||{};
+ const df=x=>x.toLocaleString('fr-FR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ return `<div class="dh"><button class="ib" data-a="rsvback" aria-label="Retour">${I('back')}</button><div><h2>Réserver</h2><p class="mut">${esc(a.title)}</p></div></div>
+ ${isVerified(a)?`<div class="vbig">${I('check')}<span><b>Propriétaire vérifié</b><small>Placio a contrôlé que cet emplacement appartient bien à l’annonceur (ou qu’il est autorisé à le louer).</small></span></div>`:`<div class="vbig warn">${I('shield')}<span><b>Propriétaire non vérifié</b><small>Cet annonceur n’a pas encore fait vérifier son emplacement. Ne paie jamais avant d’avoir vu la place.</small></span></div>`}
+ <div class="sum"><span>Arrivée<small>${df(from)}</small></span><span style="text-align:right">Départ<small>${df(to)}</small></span></div>
+ <div class="sum tot"><span>Total estimé · ${bkLbl(b.h)}</span><b>${esc(money(tot,a.cur||'EUR'))}</b></div>
+ <form id="rsvf" class="form">
+  <label class="fl" for="rname">Nom</label><input class="in" id="rname" required maxlength="80" autocomplete="name" value="${esc(f.name||'')}">
+  <div class="g2"><div><label class="fl" for="rtel">Téléphone</label><input class="in" id="rtel" type="tel" autocomplete="tel" value="${esc(f.phone||'')}"></div><div><label class="fl" for="rmail">E-mail</label><input class="in" id="rmail" type="email" autocomplete="email" value="${esc(f.email||'')}"></div></div>
+  <label class="fl" for="rplate">Plaque d’immatriculation (facultatif)</label><input class="in" id="rplate" maxlength="15" value="${esc(f.plate||'')}">
+  <label class="fl" for="rmsg">Message au propriétaire</label><textarea class="in" id="rmsg" rows="2" maxlength="500">${esc(f.msg||'')}</textarea>
+  <button class="cta" type="submit" style="width:100%;border:0">${IO('cal')}Envoyer ma demande · ${esc(money(tot,a.cur||'EUR'))}</button>
+ </form>
+ <p class="src">Le propriétaire confirme ta réservation et t’indique comment accéder à la place. Tu règles directement avec lui.${a.example?' Annonce d’exemple : la demande reste sur ton téléphone.':''}</p>`;
+}
+function vBooked(){
+ const k=S.booked,a=k.ad;const txt=`Bonjour, je souhaite réserver « ${a.title} » via Placio du ${new Date(k.start).toLocaleString('fr-FR')} au ${new Date(k.end).toLocaleString('fr-FR')} (${money(k.total,k.cur)}). ${k.name}${k.phone?' · '+k.phone:''}${k.plate?' · plaque '+k.plate:''}${k.msg?'\n'+k.msg:''}`;
+ return `<div class="empty" style="padding-top:10px"><div class="vbig" style="justify-content:center">${I('check')}<b>Demande enregistrée</b></div><h2 style="margin-top:14px">${esc(a.title)}</h2><p>${esc(money(k.total,k.cur))} pour ${bkLbl(k.h)}. Envoie maintenant ta demande au propriétaire pour qu’il la confirme :</p>
+ <div class="alt" style="flex-direction:column">${a.contact_phone?`<a class="btn" href="sms:${esc(a.contact_phone.replace(/\s/g,''))}?body=${encodeURIComponent(txt)}">${I('phone')}Envoyer par SMS</a>`:''}${a.contact_email?`<a class="btn${a.contact_phone?'2':''}" href="mailto:${esc(a.contact_email)}?subject=${encodeURIComponent('Réservation Placio : '+a.title)}&body=${encodeURIComponent(txt)}">${I('mail')}Envoyer par e-mail</a>`:''}<a class="btn2" href="${goUrl({lat:+a.lat,lon:+a.lon})}" target="_blank" rel="noopener">${I('nav')}Itinéraire ${navName()}</a><button class="btn2" data-a="mine">Mes réservations</button></div></div>`;
+}
 /* minuteur de stationnement */
 let warned=false;
 setInterval(()=>{
@@ -1143,6 +1603,8 @@ setInterval(()=>{
 },30000);
 /* ---------- démarrage ---------- */
 applyTheme();render();snap('peek');locate(false);onReady(drawCar);
+setTimeout(()=>$('#splash')?.remove(),1800);
+if(location.hash==='#reserver')setTimeout(openBook,300);
 if('serviceWorker' in navigator&&location.protocol==='https:'){
  const had=!!navigator.serviceWorker.controller;let done=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});

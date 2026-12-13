@@ -50,8 +50,14 @@ create index if not exists listings_geo on public.listings (lat, lon);
 alter table public.listings enable row level security;
 create policy "lecture des annonces en ligne" on public.listings
   for select using (status = 'active' and expires_at > now());
+-- Vérification du propriétaire : badge « Propriétaire vérifié » attribué uniquement par l'administrateur
+alter table public.listings add column if not exists verified boolean not null default false;
+alter table public.listings add column if not exists verification text not null default 'none'
+  check (verification in ('none', 'pending', 'verified', 'rejected'));
+alter table public.listings add column if not exists verified_at timestamptz;
 create policy "dépôt d'annonce en attente de paiement" on public.listings
-  for insert with check (status = 'pending' and expires_at is null and boost_until is null);
+  for insert with check (status = 'pending' and expires_at is null and boost_until is null
+                         and verified = false and verification in ('none', 'pending') and verified_at is null);
 
 -- 3. Activation après paiement (appelée par la fonction webhook Stripe, clé service)
 create or replace function public.activate_listing(p_id uuid, p_plan text)
@@ -77,3 +83,63 @@ end $$;
 
 revoke all on function public.activate_listing(uuid, text) from anon, authenticated;
 revoke all on function public.boost_listing(uuid, int) from anon, authenticated;
+
+-- 4. Justificatifs de propriété (jamais lisibles par le public)
+create table if not exists public.listing_proofs (
+  id          bigint generated always as identity primary key,
+  listing_id  uuid not null references public.listings(id) on delete cascade,
+  proof_type  text not null check (proof_type in ('foncier', 'bail', 'copro', 'kbis')),
+  holder_name text not null check (char_length(holder_name) between 2 and 120),
+  proof_path  text not null check (char_length(proof_path) <= 200),
+  id_path     text not null check (char_length(id_path) <= 200),
+  created_at  timestamptz not null default now()
+);
+alter table public.listing_proofs enable row level security;
+create policy "dépôt de justificatif" on public.listing_proofs
+  for insert with check (created_at > now() - interval '1 minute');
+-- aucune policy select : seuls l'administrateur et la clé service les lisent
+
+-- Fichiers : bucket privé « proofs », dépôt autorisé, lecture interdite au public
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('proofs', 'proofs', false, 10485760)
+on conflict (id) do nothing;
+create policy "dépôt des justificatifs" on storage.objects
+  for insert to anon, authenticated with check (bucket_id = 'proofs');
+
+-- Validation par l'administrateur (SQL Editor) après contrôle des pièces :
+--   select public.verify_listing('<id de l''annonce>', true);   -- badge accordé
+--   select public.verify_listing('<id de l''annonce>', false);  -- justificatif refusé
+-- Contrôler : nom du justificatif = nom de la pièce d'identité, adresse du justificatif = adresse de l'annonce.
+create or replace function public.verify_listing(p_id uuid, p_ok boolean)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  update listings
+     set verified = p_ok,
+         verification = case when p_ok then 'verified' else 'rejected' end,
+         verified_at = case when p_ok then now() else null end
+   where id = p_id;
+end $$;
+revoke all on function public.verify_listing(uuid, boolean) from anon, authenticated;
+
+-- 5. Demandes de réservation (lisibles seulement par l'administrateur ; le conducteur
+--    envoie aussi sa demande directement au propriétaire par SMS ou e-mail depuis l'app)
+create table if not exists public.bookings (
+  id         uuid primary key,
+  listing_id uuid not null references public.listings(id) on delete cascade,
+  start      timestamptz not null,
+  "end"      timestamptz not null check ("end" > start),
+  hours      int not null check (hours between 1 and 8760),
+  total      numeric check (total is null or total >= 0),
+  cur        text not null default 'EUR',
+  name       text check (char_length(name) <= 80),
+  phone      text check (char_length(phone) <= 30),
+  email      text check (char_length(email) <= 120),
+  plate      text check (char_length(plate) <= 15),
+  message    text check (char_length(message) <= 500),
+  status     text not null default 'requested' check (status in ('requested', 'confirmed', 'cancelled')),
+  created_at timestamptz not null default now(),
+  check (phone is not null or email is not null)
+);
+alter table public.bookings enable row level security;
+create policy "demande de réservation" on public.bookings
+  for insert with check (status = 'requested' and created_at > now() - interval '1 minute');

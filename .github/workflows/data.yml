@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: "17 4 * * 1"
   push:
-    paths: ["tools/build_fr.py", ".github/workflows/data.yml"]
+    paths: ["tools/build_fr.py", "tools/build_irve.py", ".github/workflows/data.yml"]
 
 permissions:
   contents: write
@@ -19,9 +19,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: python tools/build_fr.py
+      - name: Bornes de recharge en parking (IRVE)
+        run: python tools/build_irve.py || echo "IRVE indisponible, on garde les anciennes tuiles"
       - name: Publier si changement
         run: |
           git config user.name "placio-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fr.json
+          git add -A data
           git diff --cached --quiet || (git commit -m "Mise à jour des tarifs officiels" && git push)

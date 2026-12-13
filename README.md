@@ -11,7 +11,16 @@
 - Parkings : OpenStreetMap (Overpass, avec le secours de Nominatim)
 - Tarifs officiels en France : base nationale des lieux de stationnement et Saemes, téléchargées chaque semaine par le robot `.github/workflows/data.yml` dans `data/fr.json`
 - Prix communautaires et annonces : Supabase (facultatif)
+- Places libres en temps réel : flux open data des métropoles (Nantes, Lille, Bordeaux, Rennes, Strasbourg), relus toutes les 30 s dans « Parkings autour de moi »
+- Bornes de recharge **situées dans un parking uniquement** : OpenStreetMap partout en Europe, et en France la base nationale IRVE (tarif, puissance, prises, état des points de charge), construite chaque semaine par `tools/build_irve.py` dans `data/irve/`
 - Carte : MapLibre et OpenFreeMap. Recherche : Photon et Nominatim. Itinéraire : OSRM.
+
+## Réservation et propriétaires vérifiés
+
+- « Réserver ma place » : le conducteur saisit sa destination, sa date et sa durée ; l'app classe les box et places des annonces (particuliers et pros) du moins cher au plus cher pour cette durée.
+- Pour publier, l'annonceur envoie un justificatif (taxe foncière, acte, bail avec accord de sous-location, Kbis…) et sa pièce d'identité. Les fichiers vont dans le bucket privé `proofs`, jamais lisible par le public.
+- Après contrôle, l'administrateur accorde le badge « Propriétaire vérifié » dans Supabase > SQL Editor : `select public.verify_listing('<id>', true);` (ou `false` pour refuser).
+- La demande de réservation est enregistrée (table `bookings`) et le conducteur l'envoie au propriétaire par SMS ou e-mail en un geste.
 
 ## Activer les annonces payantes
 
