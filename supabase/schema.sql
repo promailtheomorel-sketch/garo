@@ -143,3 +143,133 @@ create table if not exists public.bookings (
 alter table public.bookings enable row level security;
 create policy "demande de réservation" on public.bookings
   for insert with check (status = 'requested' and created_at > now() - interval '1 minute');
+
+-- =====================================================================
+-- v5 : communauté, avis, historique d'occupation, partenaires, Premium
+-- =====================================================================
+
+-- 6. Signalements communautaires (place libre/occupée, complet, tarif faux, entrée
+--    inaccessible, info erronée). "device" est un identifiant aléatoire généré sur le
+--    téléphone (aucune donnée personnelle). Durée de vie gérée côté app (10 min à 30 j).
+create table if not exists public.signals (
+  id         uuid primary key,
+  type       text not null check (type in ('free_spot','taken','avail','full','price','blocked','wrong')),
+  osm_id     text check (char_length(osm_id) <= 40),
+  lat        double precision not null check (lat between -90 and 90),
+  lon        double precision not null check (lon between -180 and 180),
+  note       text check (char_length(note) <= 200),
+  device     text not null check (char_length(device) between 8 and 40),
+  created_at timestamptz not null default now()
+);
+create index if not exists signals_geo on public.signals (lat, lon, created_at desc);
+alter table public.signals enable row level security;
+create policy "lecture publique des signalements" on public.signals
+  for select using (created_at > now() - interval '31 days');
+create policy "signalement anonyme" on public.signals
+  for insert with check (created_at > now() - interval '1 minute');
+
+-- 7. Votes de validation (un vote par appareil et par signalement)
+create table if not exists public.signal_votes (
+  signal_id  uuid not null references public.signals(id) on delete cascade,
+  device     text not null check (char_length(device) between 8 and 40),
+  up         boolean not null,
+  created_at timestamptz not null default now(),
+  primary key (signal_id, device)
+);
+alter table public.signal_votes enable row level security;
+create policy "lecture des votes" on public.signal_votes for select using (true);
+create policy "vote anonyme" on public.signal_votes
+  for insert with check (created_at > now() - interval '1 minute');
+-- l'identifiant d'appareil du votant n'est jamais lisible
+revoke select on public.signal_votes from anon, authenticated;
+grant select (signal_id, up, created_at) on public.signal_votes to anon, authenticated;
+
+-- empêcher de valider son propre signalement
+create or replace function public.no_self_vote() returns trigger language plpgsql as $$
+begin
+  if exists (select 1 from public.signals s where s.id = new.signal_id and s.device = new.device) then
+    raise exception 'self vote';
+  end if;
+  return new;
+end $$;
+drop trigger if exists signal_votes_no_self on public.signal_votes;
+create trigger signal_votes_no_self before insert on public.signal_votes
+  for each row execute function public.no_self_vote();
+
+-- 8. Avis (note 1 à 5 + commentaire court), un avis par appareil et par parking
+create table if not exists public.reviews (
+  id         bigint generated always as identity primary key,
+  osm_id     text not null check (char_length(osm_id) <= 40),
+  rating     smallint not null check (rating between 1 and 5),
+  comment    text check (char_length(comment) <= 500),
+  device     text not null check (char_length(device) between 8 and 40),
+  created_at timestamptz not null default now(),
+  unique (osm_id, device)
+);
+alter table public.reviews enable row level security;
+create policy "lecture publique des avis" on public.reviews for select using (true);
+create policy "avis anonyme" on public.reviews
+  for insert with check (created_at > now() - interval '1 minute');
+revoke select on public.reviews from anon, authenticated;
+grant select (id, osm_id, rating, comment, created_at) on public.reviews to anon, authenticated;
+
+-- 9. Échantillons d'occupation (taux observé sur les flux temps réel) : base des
+--    prédictions partagées. Aucune donnée liée à l'utilisateur.
+create table if not exists public.occupancy_samples (
+  id         bigint generated always as identity primary key,
+  osm_id     text not null check (char_length(osm_id) <= 40),
+  lat        double precision not null,
+  lon        double precision not null,
+  occ        real not null check (occ between 0 and 1),
+  created_at timestamptz not null default now()
+);
+create index if not exists occupancy_samples_osm on public.occupancy_samples (osm_id, created_at desc);
+alter table public.occupancy_samples enable row level security;
+create policy "lecture des échantillons" on public.occupancy_samples for select using (true);
+create policy "échantillon anonyme" on public.occupancy_samples
+  for insert with check (created_at > now() - interval '1 minute');
+-- vue agrégée par parking, jour de semaine et heure (pour un futur modèle serveur)
+create or replace view public.occupancy_profile as
+  select osm_id, extract(isodow from created_at)::int as dow, extract(hour from created_at)::int as hour,
+         avg(occ)::real as occ, count(*) as n
+    from public.occupancy_samples
+   where created_at > now() - interval '120 days'
+   group by 1, 2, 3;
+
+-- 10. Partenaires (exploitants, gestionnaires) et commissions — architecture prête,
+--     alimentée uniquement côté serveur (clé service), jamais depuis l'app.
+create table if not exists public.partners (
+  id             uuid primary key default gen_random_uuid(),
+  name           text not null,
+  kind           text not null check (kind in ('operator','owner_pro','affiliate')),
+  osm_ids        text[] not null default '{}',
+  api_url        text,           -- flux de disponibilité / réservation de l'exploitant
+  commission_pct numeric check (commission_pct between 0 and 100),
+  active         boolean not null default true,
+  created_at     timestamptz not null default now()
+);
+alter table public.partners enable row level security;
+create policy "partenaires actifs visibles" on public.partners for select using (active);
+revoke select on public.partners from anon, authenticated;
+grant select (id, name, kind, osm_ids, active) on public.partners to anon, authenticated;
+
+alter table public.bookings add column if not exists partner_id uuid references public.partners(id);
+alter table public.bookings add column if not exists commission numeric check (commission is null or commission >= 0);
+
+-- 11. Abonnements Premium (écrits uniquement par le webhook Stripe avec la clé service).
+--     L'app ne fait que lire l'état ; la vérification côté serveur remplace alors le
+--     déverrouillage local "?premium=1" (voir README).
+create table if not exists public.premium_subscriptions (
+  device       text primary key check (char_length(device) between 8 and 40),
+  email        text,
+  stripe_sub   text,
+  valid_until  timestamptz not null,
+  updated_at   timestamptz not null default now()
+);
+alter table public.premium_subscriptions enable row level security;
+-- aucune policy : ni lecture ni écriture publique ; exposer via une fonction
+create or replace function public.premium_until(p_device text) returns timestamptz
+  language sql security definer set search_path = public stable as $$
+  select valid_until from public.premium_subscriptions where device = p_device
+$$;
+grant execute on function public.premium_until(text) to anon, authenticated;
